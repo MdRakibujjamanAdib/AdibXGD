@@ -7,7 +7,7 @@ export interface RouteMetadata {
   robots: string;
 }
 
-const BASE_URL = 'https://adibx.me';
+const BASE_URL = 'https://adii.be';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/MdRakibujamanAdib.jpg`;
 const PERSON_ID = `${BASE_URL}/#person`;
 const WEBSITE_ID = `${BASE_URL}/#website`;
@@ -50,11 +50,11 @@ const STATIC_ROUTE_METADATA: Record<string, { title: string; description: string
   },
   '/terms': {
     title: 'Terms of Service | Md Rakibujjaman Adib',
-    description: 'Terms of Service for ADIBX.ME, the portfolio of Md Rakibujjaman Adib.',
+    description: 'Terms of Service for ADII.BE, the portfolio of Md Rakibujjaman Adib.',
   },
   '/privacy': {
     title: 'Privacy Policy | Md Rakibujjaman Adib',
-    description: 'Privacy Policy for ADIBX.ME, the portfolio of Md Rakibujjaman Adib.',
+    description: 'Privacy Policy for ADII.BE, the portfolio of Md Rakibujjaman Adib.',
   },
 };
 
@@ -81,7 +81,7 @@ export function getRouteMetadata(routePath: string): RouteMetadata {
   if (normalized === '/404') {
     return {
       title: 'Page Not Found | Md Rakibujjaman Adib',
-      description: 'The requested page could not be found on ADIBX.ME.',
+      description: 'The requested page could not be found on ADII.BE.',
       canonicalUrl: BASE_URL,
       ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',

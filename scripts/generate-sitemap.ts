@@ -6,8 +6,8 @@ import type { Blog } from '../src/data/blogs';
 import type { Project } from '../src/data/projects';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const siteUrl = 'https://adibx.me';
-const staticPaths = ['/', '/about', '/projects', '/services', '/blogs', '/achievements', '/contact', '/terms', '/privacy'];
+const siteUrl = 'https://adii.be';
+const staticPaths = ['/', '/about', '/experience', '/education', '/cv', '/projects', '/services', '/blogs', '/achievements', '/contact', '/terms', '/privacy'];
 
 function updateLlmsArticles(blogs: Blog[]) {
   const file = path.join(root, 'public', 'llms.txt');

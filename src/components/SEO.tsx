@@ -27,8 +27,8 @@ export default function SEO({
     description: defaultDescription,
     name = "Md Rakibujjaman Adib",
     type = "website",
-    image = "https://adibx.me/MdRakibujamanAdib.jpg",
-    url = "https://adibx.me",
+    image = "https://adii.be/MdRakibujamanAdib.jpg",
+    url = "https://adii.be",
     robots = "index, follow",
     customKeywords = [],
     customMeta = [],
@@ -37,7 +37,7 @@ export default function SEO({
     const description = customMeta.find(
         meta => meta.name?.trim().toLowerCase() === 'description' && meta.content.trim()
     )?.content.trim() || defaultDescription;
-    const baseUrl = "https://adibx.me";
+    const baseUrl = "https://adii.be";
 
     // URL resolution — always canonical production domain
     const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
@@ -110,7 +110,7 @@ export default function SEO({
                 "Brand Designer"
             ],
             "description": "Creative Technologist and AI Architect with expertise in serious game development at Windesheim UAS, autonomous AI architectures, co-founder of Green D, and full-stack digital systems.",
-            "email": "contact@adibx.me",
+            "email": "contact@adii.be",
             "telephone": "+8801303031080",
             "address": {
                 "@type": "PostalAddress",

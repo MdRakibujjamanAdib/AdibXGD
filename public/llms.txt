@@ -4,46 +4,51 @@
 
 ## Portfolio
 
-- [Homepage](https://adibx.me/): Introduction and selected work.
-- [Services](https://adibx.me/services): Web development, UI/UX design, brand identity, AI automation, and 3D visualization.
-- [Projects](https://adibx.me/projects): Browse portfolio case studies.
-- [Green D website](https://adibx.me/projects/green-d-website): Web development case study.
-- [Green D brand identity](https://adibx.me/projects/green-d-brand-identity): Brand design case study.
-- [About](https://adibx.me/about): Professional background and education.
-- [Contact](https://adibx.me/contact): Project inquiries.
+- [Homepage](https://adii.be/): Introduction and selected work.
+- [Services](https://adii.be/services): Web development, UI/UX design, brand identity, AI automation, and 3D visualization.
+- [Projects](https://adii.be/projects): Browse portfolio case studies.
+- [Green D website](https://adii.be/projects/green-d-website): Web development case study.
+- [Green D brand identity](https://adii.be/projects/green-d-brand-identity): Brand design case study.
+- [About](https://adii.be/about): Professional background and overview.
+- [Experience](https://adii.be/experience): Work experience, initiatives, and references.
+- [Education](https://adii.be/education): Academic training and campus leadership.
+- [CV](https://adii.be/cv): Printable Curriculum Vitae.
+- [Contact](https://adii.be/contact): Project inquiries.
 
 ## Articles
 
-- [Blog](https://adibx.me/blogs): Browse all articles.
-- [Finding Design Inspiration Beyond the Screen](https://adibx.me/blogs/finding-design-inspiration-beyond-the-screen)
-- [How AI Automation Can Help Small Businesses Save Time](https://adibx.me/blogs/ai-automation-for-small-businesses)
-- [Can You Build Real Applications Without Being an Expert Programmer?](https://adibx.me/blogs/building-applications-with-ai-assisted-coding)
-- [How Professional Graphic Design Helps Small Businesses Grow](https://adibx.me/blogs/graphic-design-for-small-businesses)
-- [How to Choose the Right Freelance Web Developer in Bangladesh](https://adibx.me/blogs/hire-freelance-web-developer-bangladesh)
-- [How to Choose the Right Graphic Designer for Your Business](https://adibx.me/blogs/hire-graphic-designer-bangladesh)
-- [How to Hire a Freelance Web Developer in the Netherlands](https://adibx.me/blogs/hire-web-developer-netherlands)
-- [Why International Experience Matters in Creative Technology](https://adibx.me/blogs/international-experience-creative-technology)
-- [What International Game Development Taught Me About Teamwork](https://adibx.me/blogs/international-game-development-teamwork)
-- [Logo Design vs Brand Identity: What Does Your Business Actually Need?](https://adibx.me/blogs/logo-design-vs-brand-identity)
-- [My Journey as an Erasmus+ Scholar in the Netherlands](https://adibx.me/blogs/my-erasmus-scholarship-journey-netherlands)
-- [Why Professional Restaurant Menu Design Matters](https://adibx.me/blogs/professional-restaurant-menu-design)
-- [How Much Does Website Development Cost in Bangladesh?](https://adibx.me/blogs/website-development-cost-bangladesh)
-- [What Is a Creative Technologist and Why Do Businesses Need One?](https://adibx.me/blogs/what-is-a-creative-technologist)
-- [Why Every Small Business Needs a Professional Website](https://adibx.me/blogs/why-small-businesses-need-a-website)
-- [WordPress vs Next.js: Which Is Better for Your Business Website?](https://adibx.me/blogs/wordpress-vs-nextjs-business-websites)
-- [Architecting Serious Games in Unity: Clean Systems, Heuristic Feedback, and Applied C#](https://adibx.me/blogs/unity-serious-games-architecture-windesheim)
-- [Engineering Green D: Real-Time IoT Power Telemetry, Receipt OCR Parsing, and Predictive Carbon Modeling](https://adibx.me/blogs/iot-edge-sensing-carbon-modeling-green-d)
-- [Building Autonomous Multimodal AI Workflows: From Natural Language to Real-Time Code Execution](https://adibx.me/blogs/autonomous-multimodal-ai-workflows-mct-labs)
-- [Physical Camera Optics & Cinematic Bokeh in Chaos V-Ray](https://adibx.me/blogs/vray-physical-camera-cinematic-depth-of-field)
-- [Mastering V-Ray Lighting: The Complete Visual Field Guide to Sun, HDRI, IES, Mesh, and Directional Rectangular Lights](https://adibx.me/blogs/mastering-vray-lighting-complete-visual-guide)
-- [Mastering Gobo Projections, Textured Rect Lights & Shadow Cookies in Chaos V-Ray](https://adibx.me/blogs/vray-light-projection-gobo-textures)
-- [Simulating Volumetric Fog & Atmospheric Light Scattering in Chaos V-Ray](https://adibx.me/blogs/physically-based-rendering-vray-light-transport)
-- [Algorithmic Optimization Under Pressure: Lessons from Winning the Byte Battle Championship](https://adibx.me/blogs/competitive-programming-algorithmic-optimization-byte-battle)
+- [Blog](https://adii.be/blogs): Browse all articles.
+- [How to Apply for Scholarships: Erasmus Mundus Guide & Global List by Country](https://adii.be/blogs/how-to-apply-for-erasmus-mundus-and-international-scholarships)
+- [From Free Fire to 038GAMES: My Journey Building a VR Game for InteraktContour](https://adii.be/blogs/from-free-fire-to-038games-abi-healthcare-game)
+- [Finding Design Inspiration Beyond the Screen](https://adii.be/blogs/finding-design-inspiration-beyond-the-screen)
+- [How AI Automation Can Help Small Businesses Save Time](https://adii.be/blogs/ai-automation-for-small-businesses)
+- [Can You Build Real Applications Without Being an Expert Programmer?](https://adii.be/blogs/building-applications-with-ai-assisted-coding)
+- [How Professional Graphic Design Helps Small Businesses Grow](https://adii.be/blogs/graphic-design-for-small-businesses)
+- [How to Choose the Right Freelance Web Developer in Bangladesh](https://adii.be/blogs/hire-freelance-web-developer-bangladesh)
+- [How to Choose the Right Graphic Designer for Your Business](https://adii.be/blogs/hire-graphic-designer-bangladesh)
+- [How to Hire a Freelance Web Developer in the Netherlands](https://adii.be/blogs/hire-web-developer-netherlands)
+- [Why International Experience Matters in Creative Technology](https://adii.be/blogs/international-experience-creative-technology)
+- [What International Game Development Taught Me About Teamwork](https://adii.be/blogs/international-game-development-teamwork)
+- [Logo Design vs Brand Identity: What Does Your Business Actually Need?](https://adii.be/blogs/logo-design-vs-brand-identity)
+- [My Journey as an Erasmus+ Scholar in the Netherlands](https://adii.be/blogs/my-erasmus-scholarship-journey-netherlands)
+- [Why Professional Restaurant Menu Design Matters](https://adii.be/blogs/professional-restaurant-menu-design)
+- [How Much Does Website Development Cost in Bangladesh?](https://adii.be/blogs/website-development-cost-bangladesh)
+- [What Is a Creative Technologist and Why Do Businesses Need One?](https://adii.be/blogs/what-is-a-creative-technologist)
+- [Why Every Small Business Needs a Professional Website](https://adii.be/blogs/why-small-businesses-need-a-website)
+- [WordPress vs Next.js: Which Is Better for Your Business Website?](https://adii.be/blogs/wordpress-vs-nextjs-business-websites)
+- [Architecting Serious Games in Unity: Clean Systems, Heuristic Feedback, and Applied C#](https://adii.be/blogs/unity-serious-games-architecture-windesheim)
+- [Engineering Green D: Real-Time IoT Power Telemetry, Receipt OCR Parsing, and Predictive Carbon Modeling](https://adii.be/blogs/iot-edge-sensing-carbon-modeling-green-d)
+- [Building Autonomous Multimodal AI Workflows: From Natural Language to Real-Time Code Execution](https://adii.be/blogs/autonomous-multimodal-ai-workflows-mct-labs)
+- [Physical Camera Optics & Cinematic Bokeh in Chaos V-Ray](https://adii.be/blogs/vray-physical-camera-cinematic-depth-of-field)
+- [Mastering V-Ray Lighting: The Complete Visual Field Guide to Sun, HDRI, IES, Mesh, and Directional Rectangular Lights](https://adii.be/blogs/mastering-vray-lighting-complete-visual-guide)
+- [Mastering Gobo Projections, Textured Rect Lights & Shadow Cookies in Chaos V-Ray](https://adii.be/blogs/vray-light-projection-gobo-textures)
+- [Simulating Volumetric Fog & Atmospheric Light Scattering in Chaos V-Ray](https://adii.be/blogs/physically-based-rendering-vray-light-transport)
+- [Algorithmic Optimization Under Pressure: Lessons from Winning the Byte Battle Championship](https://adii.be/blogs/competitive-programming-algorithmic-optimization-byte-battle)
 
 ## Optional
 
-- [Achievements](https://adibx.me/achievements): Awards and milestones.
-- [Privacy policy](https://adibx.me/privacy)
-- [Terms](https://adibx.me/terms)
+- [Achievements](https://adii.be/achievements): Awards and milestones.
+- [Privacy policy](https://adii.be/privacy)
+- [Terms](https://adii.be/terms)
 - [GitHub](https://github.com/MdRakibujjamanAdib)
 - [LinkedIn](https://www.linkedin.com/in/md-rakibujjaman-adib/)
