@@ -21,7 +21,22 @@ const STATIC_ROUTE_METADATA: Record<string, { title: string; description: string
   '/about': {
     title: 'About | Md Rakibujjaman Adib',
     description:
-      'Learn about Md Rakibujjaman Adib, Creative Technologist, AI Architect, and Serious Game Developer.',
+      'Learn about Md Rakibujjaman Adib, Creative Technologist, Erasmus+ Game Developer at 038GAMES (Windesheim UAS), and former Garena Free Fire specialist.',
+  },
+  '/experience': {
+    title: 'Work Experience | Md Rakibujjaman Adib',
+    description:
+      'Career timeline of Md Rakibujjaman Adib across 038GAMES (Windesheim UAS), freelance graphic design, and Garena Free Fire (Anti-Hack Associate & Social Media Manager).',
+  },
+  '/education': {
+    title: 'Education & Training | Md Rakibujjaman Adib',
+    description:
+      'Academic background of Md Rakibujjaman Adib — BSc in Multimedia & Creative Technology at Daffodil International University (CGPA 3.77) and Erasmus+ Game Studio at Windesheim UAS.',
+  },
+  '/cv': {
+    title: 'CV | Md Rakibujjaman Adib',
+    description:
+      'Printable Curriculum Vitae of Md Rakibujjaman Adib — Erasmus+ Game Developer, Creative Technologist, and Designer.',
   },
   '/projects': {
     title: 'Projects | Md Rakibujjaman Adib',
@@ -156,7 +171,41 @@ export function getRouteJsonLd(routePath: string): object {
         alternateName: ['Adib', 'Rakibujjaman Adib'],
         url: BASE_URL,
         image: DEFAULT_OG_IMAGE,
-        jobTitle: ['Creative Technologist', 'AI Architect', 'Web Developer', 'Game Developer'],
+        jobTitle: [
+          'Creative Technologist',
+          'Erasmus+ Game Developer',
+          'Web Developer',
+          'Graphic Designer',
+          'AI Architect',
+        ],
+        email: 'mail@adii.be',
+        worksFor: {
+          '@type': 'Organization',
+          name: '038GAMES, Windesheim UAS',
+          url: 'https://038games.nl/',
+        },
+        alumniOf: [
+          {
+            '@type': 'EducationalOrganization',
+            name: 'Windesheim University of Applied Sciences',
+            url: 'https://www.windesheim.nl/',
+          },
+          {
+            '@type': 'EducationalOrganization',
+            name: 'Daffodil International University',
+            url: 'https://daffodilvarsity.edu.bd/',
+          },
+        ],
+        knowsAbout: [
+          'Unity 3D & VR',
+          'Serious Games Development',
+          'C#',
+          'Web Development',
+          'Creative Technology',
+          'AI Architecture',
+          '3D Visualization',
+          'Brand Identity',
+        ],
         sameAs: [
           'https://www.linkedin.com/in/md-rakibujjaman-adib/',
           'https://github.com/MdRakibujjamanAdib/',

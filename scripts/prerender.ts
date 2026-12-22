@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const BASE_URL = 'https://adibx.me';
+const BASE_URL = 'https://adii.be';
 
 function ensureDir(dirPath: string) {
   if (!fs.existsSync(dirPath)) {
@@ -109,6 +109,9 @@ async function runPrerender() {
     const staticRoutes = [
       '/',
       '/about',
+      '/experience',
+      '/education',
+      '/cv',
       '/projects',
       '/services',
       '/blogs',
