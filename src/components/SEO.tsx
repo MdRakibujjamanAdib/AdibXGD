@@ -110,7 +110,7 @@ export default function SEO({
                 "Brand Designer"
             ],
             "description": "Creative Technologist and AI Architect with expertise in serious game development at Windesheim UAS, autonomous AI architectures, co-founder of Green D, and full-stack digital systems.",
-            "email": "contact@adii.be",
+            "email": "mail@adii.be",
             "telephone": "+8801303031080",
             "address": {
                 "@type": "PostalAddress",
