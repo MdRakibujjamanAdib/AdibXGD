@@ -217,7 +217,7 @@ export default function About() {
       company: 'Self-employed Studio',
       location: 'Dhaka, Bangladesh & Global',
       period: '01/03/2024 – 20/08/2026',
-      website: 'https://adibx.me',
+      website: 'https://adii.be',
       points: [
         'Created branding, digital assets, and commercial graphics for international clients across Europe and Asia.',
         'Managed graphic production for a UK-based e-commerce and on-demand printing client.',
@@ -226,16 +226,29 @@ export default function About() {
       ],
     },
     {
-      role: 'Game Security Operations & Community Lead',
+      role: 'Anti-Hack Associate',
       company: 'GARENA FREE FIRE',
-      location: 'Delhi, India & Regional',
-      period: '14/11/2020 – 22/01/2024',
+      location: 'Bangladesh, India & Nepal',
+      period: '14/03/2022 – 22/01/2024',
       website: 'https://ff.garena.com/',
       points: [
-        'Conducted game client integrity analysis and security vulnerability triage with Garena engineering teams.',
-        'Supported the detection and moderation of unauthorized exploits across Bangladesh, India, and Nepal.',
-        'Managed Free Fire community platforms and player communications in Bangladesh with 100k+ engagement.',
-        'Supported localization through in-game translation, copywriting, and coordinated community meetups.',
+        'Analyzed cheat files, tampered game clients, and potential security vulnerabilities.',
+        "Worked with Garena's development team to investigate and report new exploits.",
+        'Tested suspicious modifications to understand their behavior and impact.',
+        'Supported the identification and banning of players using unauthorized tools across Bangladesh, India, and Nepal.',
+      ],
+    },
+    {
+      role: 'Social Media Manager',
+      company: 'GARENA FREE FIRE',
+      location: 'Bangladesh',
+      period: '14/11/2020 – 14/11/2023',
+      website: 'https://ff.garena.com/',
+      points: [
+        'Managed Free Fire community platforms and player communications in Bangladesh (500k+ engagement).',
+        'Gathered and communicated actionable player feedback to internal teams.',
+        'Supported localization through in-game translation and copywriting.',
+        'Coordinated local community meetups and events with international guests.',
       ],
     },
   ];
@@ -541,14 +554,14 @@ export default function About() {
                     >
                       <div>
                         {/* Clean header: Date */}
-                        <div className="flex items-center justify-between gap-2 mb-2 text-xs font-mono text-[var(--vb-text-muted)]">
+                        <div className="flex items-center justify-between gap-2 mb-2 text-xs font-sans text-[var(--vb-text-muted)]">
                           <span>{award.date}</span>
                         </div>
 
                         <h3 className="text-lg font-bold text-[var(--vb-text)] mb-1 leading-snug">
                           {award.title}
                         </h3>
-                        <p className="text-xs font-mono text-[#e62e05] mb-2">{award.dept}</p>
+                        <p className="text-xs font-sans text-[#e62e05] mb-2">{award.dept}</p>
                         <p className="text-sm text-[var(--vb-text-muted)] leading-relaxed">{award.desc}</p>
                       </div>
 
@@ -598,7 +611,7 @@ export default function About() {
 
             <div className="vb-section-trigger-meta">
               <span className="vb-section-trigger-tag">
-                3 Key Roles
+                4 Key Roles
               </span>
               <div className="vb-section-trigger-chevron">
                 <ChevronDown size={16} />
@@ -624,7 +637,7 @@ export default function About() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <span className="text-xs font-mono text-[#e62e05]">{exp.period}</span>
+                          <span className="text-xs font-sans text-[#e62e05]">{exp.period}</span>
                           <h3 className="text-lg font-bold text-[var(--vb-text)] mt-0.5">{exp.role}</h3>
                           <p className="text-sm font-semibold text-[var(--vb-text-muted)]">{exp.company} &bull; {exp.location}</p>
                         </div>
@@ -708,7 +721,7 @@ export default function About() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <span className="text-xs font-mono text-[#e62e05]">{edu.period}</span>
+                          <span className="text-xs font-sans text-[#e62e05]">{edu.period}</span>
                           <h3 className="text-lg font-bold text-[var(--vb-text)] mt-0.5">{edu.degree}</h3>
                           <p className="text-sm font-semibold text-[var(--vb-text-muted)]">{edu.institution} &bull; {edu.location}</p>
                         </div>
@@ -724,7 +737,7 @@ export default function About() {
                         </a>
                       </div>
 
-                      <p className="text-xs font-mono text-[var(--vb-text-muted)] mt-1">{edu.grade}</p>
+                      <p className="text-xs font-sans text-[var(--vb-text-muted)] mt-1">{edu.grade}</p>
                       <p className="text-sm text-[var(--vb-text-muted)] leading-relaxed mt-2">{edu.desc}</p>
                       <p className="text-xs text-[var(--vb-text-muted)] leading-relaxed mt-1">
                         <strong className="text-[var(--vb-text)]">Key Focus:</strong> {edu.coursework}
@@ -789,8 +802,8 @@ export default function About() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <span className="text-xs font-mono text-[#e62e05]">{proj.period}</span>
-                          <span className="text-xs font-mono text-[var(--vb-text-muted)] font-bold">{proj.role}</span>
+                          <span className="text-xs font-sans text-[#e62e05]">{proj.period}</span>
+                          <span className="text-xs font-sans text-[var(--vb-text-muted)] font-bold">{proj.role}</span>
                         </div>
                         <h3 className="text-lg font-bold text-[var(--vb-text)] mb-3">{proj.title}</h3>
                         <ul className="space-y-1.5 text-sm text-[var(--vb-text-muted)] leading-relaxed mb-4">
@@ -875,11 +888,11 @@ export default function About() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <span className="text-xs font-mono text-[#e62e05]">{vol.date}</span>
-                          <span className="text-xs font-mono text-[var(--vb-text-muted)] font-bold">{vol.role}</span>
+                          <span className="text-xs font-sans text-[#e62e05]">{vol.date}</span>
+                          <span className="text-xs font-sans text-[var(--vb-text-muted)] font-bold">{vol.role}</span>
                         </div>
                         <h3 className="text-lg font-bold text-[var(--vb-text)] mb-1">{vol.title}</h3>
-                        <p className="text-xs text-[var(--vb-text-muted)] font-mono mb-4">{vol.dept}</p>
+                        <p className="text-xs text-[var(--vb-text-muted)] font-sans mb-4">{vol.dept}</p>
                       </div>
 
                       <div className="pt-3 border-t border-[var(--vb-border)] flex items-center justify-end">
@@ -954,7 +967,7 @@ export default function About() {
                     >
                       <div>
                         <h3 className="text-base font-bold text-[var(--vb-text)] mb-1">{dom.title}</h3>
-                        <p className="text-xs font-mono text-[#e62e05] mb-4">{dom.tag}</p>
+                        <p className="text-xs font-sans text-[#e62e05] mb-4">{dom.tag}</p>
                         <div className="flex flex-wrap gap-1.5">
                           {dom.skills.map(skill => (
                             <span

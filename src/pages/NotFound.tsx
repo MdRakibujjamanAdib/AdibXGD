@@ -4,118 +4,122 @@ import { motion } from 'motion/react';
 import { Home, Compass, Sparkles, BookOpen, Mail, ArrowLeft } from 'lucide-react';
 import PortfolioLayout from '../components/layout/PortfolioLayout';
 import SEO from '../components/SEO';
+import ServiceStarfield from '../components/ui/ServiceStarfield';
+
+const QUICK_LINKS = [
+  {
+    to: '/',
+    title: 'Homepage',
+    desc: 'Return to portfolio start',
+    icon: Home,
+  },
+  {
+    to: '/projects',
+    title: 'Projects',
+    desc: 'Explore 34+ case studies',
+    icon: Compass,
+  },
+  {
+    to: '/services',
+    title: 'Services',
+    desc: 'Web, 3D, branding & AI',
+    icon: Sparkles,
+  },
+  {
+    to: '/blogs',
+    title: 'Insights',
+    desc: 'Stories & technical notes',
+    icon: BookOpen,
+  },
+  {
+    to: '/contact',
+    title: 'Get in Touch',
+    desc: 'Report a broken link or discuss a project',
+    icon: Mail,
+    wide: true,
+  },
+];
 
 export default function NotFound() {
   return (
-    <PortfolioLayout pageLabel="Page Not Found">
+    <>
       <SEO
         title="404 — Page Not Found"
-        description="The requested page could not be located on adibx.me. Discover selected works in web engineering, AI systems, and 3D CGI."
+        description="The requested page could not be located on adii.be. Discover selected works in web engineering, AI systems, and 3D CGI."
         robots="noindex, follow"
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+      <PortfolioLayout
+        pageLabel="404 Error"
+        showcaseChildren={
+          <div className="relative w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#0d0d0d] overflow-hidden select-none">
+            <ServiceStarfield />
+            <div className="relative z-10 flex flex-col items-center">
+              <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#e62e05] mb-3 font-semibold">
+                Resource Missing
+              </span>
+              <h2 className="text-6xl sm:text-7xl font-extrabold tracking-tight text-[#f5f5f5] leading-none">
+                404
+              </h2>
+            </div>
+          </div>
+        }
+      >
+        <motion.section
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="rounded-[2.5rem] border border-[var(--vb-border,#222)] bg-[var(--vb-card-bg,#0a0a0a)] p-8 sm:p-14 shadow-2xl relative overflow-hidden"
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="vb-card p-6 sm:p-10 md:p-12 relative overflow-hidden"
+          aria-label="Page not found"
         >
-          {/* Subtle background glow */}
-          <div
-            className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-20"
-            style={{ backgroundColor: '#e62e05' }}
-            aria-hidden="true"
-          />
-
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest uppercase bg-[#e62e05]/10 text-[#e62e05] border border-[#e62e05]/30 mb-6">
+          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#e62e05] block mb-3 font-semibold">
             Error 404 &bull; Resource Missing
           </span>
 
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-4 text-[var(--vb-text,#fff)]">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 text-[var(--vb-text)] leading-[1.1]">
             Page Not Found
           </h1>
 
-          <p className="text-base sm:text-lg text-[var(--vb-text-muted,#888)] max-w-xl mx-auto mb-10 leading-relaxed">
-            The destination you are trying to visit does not exist, has been permanently relocated, or had its URL updated.
+          <p className="text-base sm:text-lg text-[var(--vb-text-muted)] max-w-xl mb-8 leading-relaxed font-sans">
+            The destination you are trying to visit does not exist, has been moved, or had its URL updated.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-2xl mx-auto text-left mb-10">
-            <Link
-              to="/"
-              className="flex items-center gap-3 p-4 rounded-2xl border border-[var(--vb-border,#222)] hover:border-[#e62e05]/50 bg-white/[0.02] hover:bg-white/[0.06] transition-all group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#e62e05]/10 flex items-center justify-center text-[#e62e05] group-hover:scale-110 transition-transform">
-                <Home size={20} />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-[var(--vb-text,#fff)]">Homepage</div>
-                <div className="text-xs text-[var(--vb-text-muted,#777)]">Return to portfolio start</div>
-              </div>
-            </Link>
-
-            <Link
-              to="/projects"
-              className="flex items-center gap-3 p-4 rounded-2xl border border-[var(--vb-border,#222)] hover:border-[#e62e05]/50 bg-white/[0.02] hover:bg-white/[0.06] transition-all group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#e62e05]/10 flex items-center justify-center text-[#e62e05] group-hover:scale-110 transition-transform">
-                <Compass size={20} />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-[var(--vb-text,#fff)]">Projects</div>
-                <div className="text-xs text-[var(--vb-text-muted,#777)]">Explore 34+ case studies</div>
-              </div>
-            </Link>
-
-            <Link
-              to="/services"
-              className="flex items-center gap-3 p-4 rounded-2xl border border-[var(--vb-border,#222)] hover:border-[#e62e05]/50 bg-white/[0.02] hover:bg-white/[0.06] transition-all group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#e62e05]/10 flex items-center justify-center text-[#e62e05] group-hover:scale-110 transition-transform">
-                <Sparkles size={20} />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-[var(--vb-text,#fff)]">Services</div>
-                <div className="text-xs text-[var(--vb-text-muted,#777)]">Web, 3D, branding & AI</div>
-              </div>
-            </Link>
-
-            <Link
-              to="/blogs"
-              className="flex items-center gap-3 p-4 rounded-2xl border border-[var(--vb-border,#222)] hover:border-[#e62e05]/50 bg-white/[0.02] hover:bg-white/[0.06] transition-all group"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#e62e05]/10 flex items-center justify-center text-[#e62e05] group-hover:scale-110 transition-transform">
-                <BookOpen size={20} />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-[var(--vb-text,#fff)]">Insights</div>
-                <div className="text-xs text-[var(--vb-text-muted,#777)]">Technical breakdowns</div>
-              </div>
-            </Link>
-
-            <Link
-              to="/contact"
-              className="flex items-center gap-3 p-4 rounded-2xl border border-[var(--vb-border,#222)] hover:border-[#e62e05]/50 bg-white/[0.02] hover:bg-white/[0.06] transition-all group sm:col-span-2 md:col-span-2"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#e62e05]/10 flex items-center justify-center text-[#e62e05] group-hover:scale-110 transition-transform">
-                <Mail size={20} />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-[var(--vb-text,#fff)]">Get in Touch</div>
-                <div className="text-xs text-[var(--vb-text-muted,#777)]">Report a broken link or discuss a project</div>
-              </div>
-            </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+            {QUICK_LINKS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`flex items-center gap-3.5 p-4 rounded-[14px] border border-[var(--vb-border)] bg-[var(--vb-card-inset)] hover:border-[#e62e05]/40 hover:-translate-y-0.5 transition-all group ${
+                    item.wide ? 'sm:col-span-2' : ''
+                  }`}
+                >
+                  <div className="w-10 h-10 rounded-xl bg-[#e62e05]/10 flex items-center justify-center text-[#e62e05] shrink-0 group-hover:scale-105 transition-transform">
+                    <Icon size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-[var(--vb-text)]">
+                      {item.title}
+                    </div>
+                    <div className="text-xs text-[var(--vb-text-muted)] font-sans mt-0.5">
+                      {item.desc}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
-          <div className="pt-6 border-t border-[var(--vb-border,#222)]">
+          <div className="pt-6 border-t border-[var(--vb-border)]">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#e62e05] hover:bg-[#d02804] text-white transition-colors shadow-lg shadow-[#e62e05]/20"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#e62e05] hover:brightness-110 text-white transition-all"
             >
               <ArrowLeft size={16} /> Back to Safety
             </Link>
           </div>
-        </motion.div>
-      </div>
-    </PortfolioLayout>
+        </motion.section>
+      </PortfolioLayout>
+    </>
   );
 }
