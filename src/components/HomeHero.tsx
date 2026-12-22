@@ -60,7 +60,7 @@ const profileSlide: HeroSlide = {
   id: 'adib-portrait',
   type: 'profile',
   title: 'Md Rakibujjaman Adib',
-  thumbnail: '/MdRakibujamanAdib.jpg?v=3',
+  thumbnail: '/MdRakibujamanAdib.webp?v=1',
   link: '/about',
   linkLabel: 'About Me',
   tabLabel: 'Md Rakibujjaman Adib',
@@ -270,7 +270,7 @@ export default function HomeHero() {
             <h2>
               My Services <ArrowDown size={16} strokeWidth={1.8} />
             </h2>
-            <Link to="/services">View All</Link>
+            <Link to="/services" aria-label="View all services">View All</Link>
           </div>
           <div className="vb-service-grid">
             {services.map(({ name, Icon, href }) => (
@@ -314,7 +314,7 @@ export default function HomeHero() {
             <h2>
               Latest Projects <ArrowDown size={16} strokeWidth={1.8} />
             </h2>
-            <Link to="/projects">View All</Link>
+            <Link to="/projects" aria-label="View all projects">View All</Link>
           </div>
           <div className="vb-recent-grid">
             {featuredProjects.map(project => {
@@ -337,7 +337,14 @@ export default function HomeHero() {
                   onBlur={() => setPreviewFocused(false)}
                 >
                   <div className="vb-recent-img-wrap">
-                    <img src={project.thumbnail} alt={project.title} loading="lazy" />
+                    <img
+                      src={project.thumbnail}
+                      alt={project.title}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <div className="vb-recent-label">
                     <span>{project.shortTitle || project.title}</span>

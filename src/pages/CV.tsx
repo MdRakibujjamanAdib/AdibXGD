@@ -228,7 +228,7 @@ export default function CV() {
           <div className="flex flex-col items-start gap-3">
             <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-white/20 bg-[#1e293b] shrink-0">
               <img
-                src="/MdRakibujamanAdib.jpg?v=3"
+                src="/MdRakibujamanAdib.webp?v=1"
                 alt="Md Rakibujjaman Adib"
                 className="w-full h-full object-cover object-top"
               />

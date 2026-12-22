@@ -85,7 +85,7 @@ export default function Contact() {
         showcaseChildren={
           <div className="relative w-full h-full overflow-hidden select-none bg-[var(--vb-bg)]">
             <img
-              src="/MdRakibujamanAdib.jpg?v=3"
+              src="/MdRakibujamanAdib.webp?v=1"
               alt="Md Rakibujjaman Adib"
               className="w-full h-full object-cover"
               style={{ objectPosition: 'center 45%' }}

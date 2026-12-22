@@ -14,7 +14,7 @@ import SEO from '../components/SEO';
 import { StudioLottieIcon } from '../components/ui/StudioAnimatedIcons';
 
 // Default portrait photo for Adib (normal mode)
-const NORMAL_MODE_PHOTO = '/MdRakibujamanAdib.jpg?v=3';
+const NORMAL_MODE_PHOTO = '/MdRakibujamanAdib.webp?v=1';
 const NORMAL_MODE_LABEL = 'Md Rakibujjaman Adib';
 
 // Section photo collections from public/images - TIED STRICTLY TO CATEGORIES
