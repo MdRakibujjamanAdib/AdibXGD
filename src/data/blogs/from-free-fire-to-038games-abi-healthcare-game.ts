@@ -33,9 +33,9 @@ const blog: Blog = {
     url: '/about',
     bio: 'Creative Technologist, AI Architect, and Erasmus+ Scholar currently developing serious games at 038GAMES (Windesheim UAS) in Zwolle, Netherlands.'
   },
-  coverImage: '/images/hero-canal.jpg',
-  coverImageSmall: '/images/hero-canal.jpg',
-  coverImageAlt: 'Zwolle, Netherlands canal near Windesheim University of Applied Sciences',
+  coverImage: '/images/Work%20Experience.jpg',
+  coverImageSmall: '/images/Work%20Experience.jpg',
+  coverImageAlt: 'Md Rakibujjaman Adib selfie with the 038GAMES team and Meta Quest controllers in Zwolle',
   imageCredit: 'Md Rakibujjaman Adib / ADII.BE portfolio',
   imageLicense: 'Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.',
   featured: true,
@@ -54,7 +54,7 @@ const blog: Blog = {
   ],
   content: `
 <p class="lead">
-  Looking back at my journey from 2020 to now, none of it feels like a neat, planned checklist. It started with a mentor taking a chance on me at <strong>Garena Free Fire</strong>, wound through freelance design, university competitions, and late-night AI and IoT builds in Bangladesh, and somehow landed me in Zwolle, Netherlands &mdash; working on a VR game about Acquired Brain Injury for a Dutch healthcare non-profit.
+  Looking back at my journey from 2020 to now, none of it feels like a neat, planned checklist. It started with a mentor taking a chance on me at <strong>Garena Free Fire</strong>, wound through freelance design, university competitions, and late-night AI and IoT builds in Bangladesh, and somehow landed me in Zwolle, Netherlands, working on a VR game about Acquired Brain Injury for a Dutch healthcare non-profit.
 </p>
 
 <h2 id="starting-at-free-fire">Starting at Garena Free Fire (2020&ndash;2024)</h2>
@@ -65,7 +65,7 @@ const blog: Blog = {
   I gathered player feedback for internal teams, helped with in-game localization and copywriting, and even coordinated local meetups and events with international guests. At that age, just learning how to listen to a massive audience and translate what they felt into clear feedback was huge.
 </p>
 <p>
-  Then in <strong>March 2022</strong>, I stepped into a second, much more technical role alongside it: <strong>Anti-Hack Associate</strong> (2022&ndash;2024). Suddenly I wasn&rsquo;t just talking to players &mdash; I was analyzing cheat files, tampered game clients, and suspicious modifications, testing how they behaved, reporting new exploits to Garena&rsquo;s development team, and supporting fair-play enforcement across Bangladesh, India, and Nepal.
+  Then in <strong>March 2022</strong>, I stepped into a second, much more technical role alongside it: <strong>Anti-Hack Associate</strong> (2022&ndash;2024). Suddenly I wasn&rsquo;t just talking to players. I was analyzing cheat files, tampered game clients, and suspicious modifications, testing how they behaved, reporting new exploits to Garena&rsquo;s development team, and supporting fair-play enforcement across Bangladesh, India, and Nepal.
 </p>
 <p>
   Those two roles together taught me a lesson I still carry everywhere: games are both deeply human and deeply technical. You have to care about the people playing them, and you have to understand what&rsquo;s happening under the hood.
@@ -73,21 +73,21 @@ const blog: Blog = {
 
 <div class="my-6 rounded-[22px] overflow-hidden border border-[var(--vb-border)] bg-[var(--vb-panel)] p-2">
   <img
-    src="/images/blog/my-erasmus-scholarship-journey-netherlands.webp"
-    alt="Portrait of Md Rakibujjaman Adib, Erasmus+ exchange student"
-    class="w-full object-cover rounded-[18px] max-h-[460px]"
+    src="/images/Work%20Experience.png"
+    alt="Md Rakibujjaman Adib selfie with colleagues during his Garena Free Fire chapter"
+    class="w-full object-cover object-top rounded-[18px] max-h-[460px]"
   />
   <p class="py-2.5 px-3 text-xs text-[var(--vb-text-muted)] italic text-center">
-    From regional roles at Garena Free Fire to my Erasmus+ exchange semester in the Netherlands.
+    A throwback selfie from my Garena Free Fire chapter.
   </p>
 </div>
 
 <h2 id="diu-and-design">University, Freelance Design, and Finding My Craft</h2>
 <p>
-  In <strong>January 2024</strong>, right as my Free Fire chapter wrapped up, I started my <strong>BSc in Multimedia &amp; Creative Technology</strong> at <strong>Daffodil International University</strong> &mdash; a program that let me sit right between programming logic, 3D, design, and game development (and keep pushing academically with a 3.77 CGPA). Having the guidance of our department head, <strong>Mr. Md. Salah Uddin</strong>, also pushed me to take on bigger initiatives early on.
+  In <strong>January 2024</strong>, right as my Free Fire chapter wrapped up, I started my <strong>BSc in Multimedia &amp; Creative Technology</strong> at <strong>Daffodil International University</strong>, a program that let me sit right between programming logic, 3D, design, and game development (and keep pushing academically with a 3.77 CGPA). Having the guidance of our department head, <strong>Mr. Md. Salah Uddin</strong>, also pushed me to take on bigger initiatives early on.
 </p>
 <p>
-  Almost immediately, from <strong>March 2024 to August 2026</strong>, I worked independently as a freelance <strong>Graphic Designer</strong> for international clients &mdash; creating brand identities, commercial graphics, and digital assets, including managing ongoing graphic production for a UK-based e-commerce and on-demand printing client. Doing real client work taught me consistency, deadlines, and how to turn someone else&rsquo;s vision into something polished.
+  Almost immediately, from <strong>March 2024 to August 2026</strong>, I worked independently as a freelance <strong>Graphic Designer</strong> for international clients, creating brand identities, commercial graphics, and digital assets, including managing ongoing graphic production for a UK-based e-commerce and on-demand printing client. Doing real client work taught me consistency, deadlines, and how to turn someone else&rsquo;s vision into something polished.
 </p>
 
 <h2 id="building-and-competing">Building Real Projects and Pushing Myself</h2>
@@ -98,59 +98,59 @@ const blog: Blog = {
   In early 2025, I founded <strong>MCT Labs AI</strong>, a full-stack AI creative platform bringing chat, image, video, 3D generation, and a prompt-to-code website builder into one place, launched as a beta initiative for our MCT department. Later that year, I built <strong>GREEN D</strong>, an IoT smart-home and carbon-tracking platform combining energy, food, and transport tracking with automation and AI analytics.
 </p>
 <p>
-  Along the way, I tested myself in university competitions &mdash; walking away as a <strong>3-time champion and 3-time 1st runner-up</strong> across programming, AI, and IT project competitions, from <em>Pixel to Program</em> and <em>Byte Battle</em> to <em>AI Expo</em>, <em>AI Fest 2025</em>, the <em>AI Prompt to Blueprint Challenge</em>, and <em>BrainMagneto</em>. I also stepped up to lead design and web work for campus events like <strong>ITM Summit 2025 &amp; 2026</strong> and the <strong>Industry Academia Lecture Series (Season 17)</strong>.
+  Along the way, I tested myself in university competitions and walked away as a <strong>3-time champion and 3-time 1st runner-up</strong> across programming, AI, and IT project competitions, from <em>Pixel to Program</em> and <em>Byte Battle</em> to <em>AI Expo</em>, <em>AI Fest 2025</em>, the <em>AI Prompt to Blueprint Challenge</em>, and <em>BrainMagneto</em>. I also stepped up to lead design and web work for campus events like <strong>ITM Summit 2025 &amp; 2026</strong> and the <strong>Industry Academia Lecture Series (Season 17)</strong>.
 </p>
 <p>
-  Every single one of those projects forced me to wear different hats &mdash; designer, coder, storyteller, teammate &mdash; and made me realize I wanted to bring all of that into an international environment.
+  Every single one of those projects forced me to wear different hats (designer, coder, storyteller, teammate) and made me realize I wanted to bring all of that into an international environment.
 </p>
 
 <h2 id="landing-at-038games">Next Stop: Zwolle and 038GAMES</h2>
 <p>
-  In <strong>August 2026</strong>, that leap happened. I began my <strong>Erasmus+ ICM exchange semester</strong> in the Game Studio at <strong>Windesheim University of Applied Sciences</strong> in Zwolle, Netherlands &mdash; and right after, in <strong>September 2026</strong>, joined Windesheim&rsquo;s own studio, <strong>038GAMES</strong>, as an <strong>Erasmus+ Game Developer</strong>.
+  In <strong>August 2026</strong>, that leap happened. I began my <strong>Erasmus+ ICM exchange semester</strong> in the Game Studio at <strong>Windesheim University of Applied Sciences</strong> in Zwolle, Netherlands. Right after, in <strong>September 2026</strong>, I joined Windesheim&rsquo;s own studio, <strong>038GAMES</strong>, as an <strong>Erasmus+ Game Developer</strong>.
 </p>
 <p>
-  Stepping into 038GAMES felt completely different from anything I&rsquo;d done before. Here I&rsquo;m working in Unity (C#) inside a multidisciplinary team &mdash; alongside Lydia, Ruben, Peter, Leon, Riley, and Tessa, with Puja guiding us as our business mentor &mdash; building a real client project instead of a classroom assignment.
+  Stepping into 038GAMES felt completely different from anything I&rsquo;d done before. Here I&rsquo;m working in Unity (C#) inside a multidisciplinary team alongside Lydia, Ruben, Peter, Leon, Riley, and Tessa, with Puja guiding us as our business mentor, building a real client project instead of a classroom assignment.
 </p>
 
 <h2 id="making-de-dag-de-baas">Making De dag de baas (DDdB) for InteraktContour</h2>
 <p>
-  The game we&rsquo;re building is called <strong>De dag de baas (DDdB)</strong>, a VR awareness experience created for <strong>InteraktContour</strong> &mdash; a Dutch non-profit healthcare organization that supports people living with brain injuries.
+  The game we&rsquo;re building is called <strong>De dag de baas (DDdB)</strong>, a VR awareness experience created for <strong>InteraktContour</strong>, a Dutch non-profit healthcare organization that supports people living with brain injuries.
 </p>
 <p>
   Acquired Brain Injury (ABI) is something you often can&rsquo;t see from the outside. Everyday moments that feel automatic to most of us can suddenly become exhausting or confusing. Telling someone about that in words is hard; letting them feel a small piece of it in VR hits differently.
 </p>
 <p>
-  In <strong>De dag de baas</strong>, players step into a virtual kitchen and try ordinary daily tasks like making coffee, preparing a sandwich, or handling dishes. First you experience the friction of doing it without help. Then you replay the routine with assistive tools like a <em>noppenbord</em>, the <em>MijnEigenPlan</em> app, and smart home support. We didn&rsquo;t want a dramatic, pity-driven story &mdash; the contrast between struggle and support says enough on its own.
+  In <strong>De dag de baas</strong>, players step into a virtual kitchen and try ordinary daily tasks like making coffee, preparing a sandwich, or handling dishes. First you experience the friction of doing it without help. Then you replay the routine with assistive tools like a <em>noppenbord</em>, the <em>MijnEigenPlan</em> app, and smart home support. We didn&rsquo;t want a dramatic, pity-driven story. The contrast between struggle and support says enough on its own.
 </p>
 
 <div class="my-6 rounded-[22px] overflow-hidden border border-[var(--vb-border)] bg-[var(--vb-panel)] p-2">
   <img
-    src="/images/blog/international-game-development-teamwork.webp"
-    alt="Atmospheric game environment artwork by Adib, not a screenshot of De dag de baas (DDdB)"
-    class="w-full object-cover rounded-[18px] max-h-[460px]"
+    src="/images/Work%20Experience%20(3).jpg"
+    alt="Md Rakibujjaman Adib selfie next to the Meta Quest setup and De dag de baas (DDdB) display during the Windesheim Open Day"
+    class="w-full object-cover object-top rounded-[18px] max-h-[460px]"
   />
   <p class="py-2.5 px-3 text-xs text-[var(--vb-text-muted)] italic text-center">
-    An atmospheric environment piece from my portfolio (illustrative artwork, not a screenshot of De dag de baas).
+    At the Windesheim Open Day, next to our Meta Quest setup and De dag de baas (DDdB) display.
   </p>
 </div>
 
 <p>
-  Making this for nursing students, caregivers, families, and everyday visitors on Meta Quest has pushed me to think less about flashy mechanics and more about empathy and comfort &mdash; making sure even someone wearing a VR headset for the very first time can jump in and focus on the experience, not the controls.
+  Making this for nursing students, caregivers, families, and everyday visitors on Meta Quest has pushed me to think less about flashy mechanics and more about empathy and comfort, making sure even someone wearing a VR headset for the very first time can jump in and focus on the experience, not the controls.
 </p>
 
 <blockquote>
-  <p>From moderating a 500k+ Free Fire community and hunting down game exploits, to building a VR game in Zwolle that helps people understand what living with a brain injury feels like &mdash; every chapter quietly prepared me for the next one.</p>
+  <p>From moderating a 500k+ Free Fire community and hunting down game exploits, to building a VR game in Zwolle that helps people understand what living with a brain injury feels like: every chapter quietly prepared me for the next one.</p>
 </blockquote>
 
 <h2 id="looking-back">Looking Back at the Whole Path</h2>
 <p>
-  Seeing my journey side by side with my CV makes me realize how little of it was wasted. The community empathy from Free Fire, the discipline from freelance clients, the late-night builds at DIU, the teamwork across cultures &mdash; all of it showed up in the room at 038GAMES.
+  Seeing my journey side by side with my CV makes me realize how little of it was wasted. The community empathy from Free Fire, the discipline from freelance clients, the late-night builds at DIU, and the teamwork across cultures all showed up in the room at 038GAMES.
 </p>
 <p>
   We&rsquo;re continuing to push <strong>De dag de baas (DDdB)</strong> forward on Meta Quest through January 2027, and I&rsquo;m genuinely excited for whatever comes next in creative technology, game development, and research. If you want to explore more, check out my <a href="/achievements">achievements</a>, my <a href="/blogs/international-game-development-teamwork">notes on international game dev teamwork</a>, or just <a href="/contact">say hello</a>.
 </p>
 `,
-  image: '/images/hero-canal.jpg',
+  image: '/images/Work%20Experience.jpg',
   link: '/blogs/from-free-fire-to-038games-abi-healthcare-game',
   seo: {
     keywords: [
@@ -175,7 +175,7 @@ const blog: Blog = {
       },
       {
         property: 'og:image',
-        content: 'https://adii.be/images/hero-canal.jpg'
+        content: 'https://adii.be/images/Work%20Experience.jpg'
       }
     ]
   }
