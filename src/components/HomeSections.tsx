@@ -27,6 +27,10 @@ const questions = [
     'How do revisions and feedback work?',
     'We maintain transparent communication with dedicated design boards and iterative sprints until the project outcome is pixel-perfect.',
   ],
+  [
+    'Do you work with brands on collaborations or sponsorships?',
+    'Yes — I partner with education, travel, tech, and gaming brands on short-form reels, YouTube integrations, and storytelling campaigns. Visit /cc for audience stats or email hello@adii.be for rates.',
+  ],
 ];
 
 export default function HomeSections() {

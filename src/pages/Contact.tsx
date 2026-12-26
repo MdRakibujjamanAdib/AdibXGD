@@ -56,10 +56,10 @@ export default function Contact() {
         setIsSubmitted(true);
         setFormState({ name: '', email: '', message: '' });
       } else {
-        setError(data.message || 'Something went wrong. Please reach out directly to adibx@icloud.com.');
+        setError(data.message || 'Something went wrong. Please reach out directly to hello@adii.be.');
       }
     } catch {
-      setError('Network connection error. Please email directly at adibx@icloud.com.');
+      setError('Network connection error. Please email directly at hello@adii.be.');
     } finally {
       setIsSubmitting(false);
     }
@@ -262,7 +262,7 @@ export default function Contact() {
 
                 <p className="text-xs text-[var(--vb-text-muted)] font-sans mt-4 max-w-lg leading-relaxed">
                   Your information is protected. We will only use your details to respond to your project inquiry in accordance with our{' '}
-                  <Link to="/terms#privacy" className="text-[var(--vb-text)] underline hover:text-[#e62e05] transition-colors">
+                  <Link to="/privacy" className="text-[var(--vb-text)] underline hover:text-[#e62e05] transition-colors">
                     Privacy Policy
                   </Link>
                   . Information is kept strictly confidential and never shared with third parties.

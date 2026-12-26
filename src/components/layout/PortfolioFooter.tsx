@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Calendar,
   Mail,
   Instagram,
   Linkedin,
@@ -206,16 +205,14 @@ export default function PortfolioFooter({
           </Link>
 
           <a
-            href={`mailto:${personalInfo.email}?subject=Project%20Inquiry%20-%20Schedule%20a%20Call`}
+            href={`mailto:${personalInfo.email}?subject=Project%20or%20Collaboration%20Inquiry`}
             className="vb-schedule-btn group"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             <div className="vb-btn-glow" aria-hidden="true" />
             <div className="vb-btn-stroke" aria-hidden="true" />
             <div className="vb-btn-fill" aria-hidden="true" />
-            <span className="vb-btn-text">Schedule a Call</span>
-            <Calendar size={15} className="vb-btn-icon" />
+            <span className="vb-btn-text">Email Me</span>
+            <Mail size={15} className="vb-btn-icon" />
           </a>
         </div>
 

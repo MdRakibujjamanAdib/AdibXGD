@@ -117,6 +117,8 @@ async function runPrerender() {
       '/blogs',
       '/achievements',
       '/contact',
+      '/adibakoyki',
+      '/cc',
       '/terms',
       '/privacy',
     ];

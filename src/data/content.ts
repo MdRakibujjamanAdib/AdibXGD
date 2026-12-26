@@ -4,7 +4,7 @@ export const personalInfo = {
   preferredName: "Adib",
   title: "AI Architect • Co-Founder of Green D • Creative Technologist",
   mission: "I build cinematic 3D visuals, AI-powered automation, and creative tools that feel futuristic, clean, and usable.",
-  email: "adibx@icloud.com",
+  email: "hello@adii.be",
   phone: "+8801303031080",
   location: "Bangladesh",
   social: {

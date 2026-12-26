@@ -52,7 +52,7 @@ export default function SEO({
     const cleanTitle = (title || '').replace(regex, '').trim();
 
     const siteTitle = cleanTitle === "Home" || cleanTitle === ""
-        ? `${name} | Freelance Web Developer & Designer`
+        ? `${name} | Creative Technologist, Game Developer & Content Creator`
         : `${cleanTitle} | ${name}`;
 
     // Keywords

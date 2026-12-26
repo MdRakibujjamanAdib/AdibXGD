@@ -19,6 +19,7 @@ const Experience = lazy(() => import('./pages/Experience'));
 const CV = lazy(() => import('./pages/CV'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Privacy = lazy(() => import('./pages/Privacy'));
+const ContentCreator = lazy(() => import('./pages/ContentCreator'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {
@@ -61,6 +62,8 @@ function App() {
               <Route path="/experience" element={<Experience />} />
               <Route path="/experiences" element={<Experience />} />
               <Route path="/cv" element={<CV />} />
+              <Route path="/adibakoyki" element={<ContentCreator />} />
+              <Route path="/cc" element={<ContentCreator />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="*" element={<NotFound />} />
