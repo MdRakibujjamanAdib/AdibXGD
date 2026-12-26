@@ -165,7 +165,7 @@ export default function SEO({
                 "https://www.linkedin.com/in/md-rakibujjaman-adib/",
                 "https://github.com/MdRakibujjamanAdib/",
                 "https://www.youtube.com/@AdibAKoyKi",
-                "https://www.instagram.com/adibabroad/",
+                "https://www.instagram.com/adibakoyki/",
                 "https://www.facebook.com/AdibAKoyKi/"
             ],
             "knowsAbout": [
