@@ -1,10 +1,11 @@
 # Md Rakibujjaman Adib (ADII.BE)
 
-> Official portfolio of Md Rakibujjaman Adib — Creative Technologist, Erasmus+ Game Developer at 038GAMES (Windesheim University of Applied Sciences, Zwolle, Netherlands), and BSc Multimedia & Creative Technology student at Daffodil International University (CGPA 3.77/4.00). Previously Social Media Manager (500k+ Bangladesh community) and Anti-Hack Associate at Garena Free Fire (2020–2024). Currently developing De dag de baas (DDdB), a VR awareness game about Acquired Brain Injury (ABI) for InteraktContour on Meta Quest. 3-time Champion and 3-time 1st Runner-up across university programming, AI, and IT competitions. Contact: mail@adii.be.
+> Official portfolio of Md Rakibujjaman Adib — Creative Technologist, Game Developer at 038GAMES (Windesheim University of Applied Sciences, Zwolle, Netherlands), and Content Creator (AdibAKoyKi) with 2,000,000+ views and 10,000+ combined followers across Facebook, Instagram, and YouTube. BSc Multimedia & Creative Technology student at Daffodil International University (CGPA 3.77/4.00). Previously Social Media Manager (500k+ Bangladesh community) and Anti-Hack Associate at Garena Free Fire (2020–2024). Currently developing De dag de baas (DDdB), a VR awareness game about Acquired Brain Injury (ABI) for InteraktContour on Meta Quest. 3-time Champion and 3-time 1st Runner-up across university programming, AI, and IT competitions. Contact: hello@adii.be.
 
 ## Portfolio
 
 - [Homepage](https://adii.be/): Introduction and selected work.
+- [Content Creator (/cc)](https://adii.be/cc): Creator portfolio (AdibAKoyKi), audience stats (2,000,000+ views, 10,000+ followers), featured reels, and brand collaborations.
 - [Services](https://adii.be/services): Web development, UI/UX design, brand identity, AI automation, and 3D visualization.
 - [Projects](https://adii.be/projects): Browse portfolio case studies.
 - [Green D website](https://adii.be/projects/green-d-website): Web development case study.

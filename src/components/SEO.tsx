@@ -96,21 +96,21 @@ export default function SEO({
             "@type": "Person",
             "@id": `${baseUrl}/#person`,
             "name": name,
-            "alternateName": ["Adib", "Rakibujjaman Adib"],
+            "alternateName": ["Adib", "Rakibujjaman Adib", "AdibAKoyKi"],
             "givenName": "Md Rakibujjaman",
             "familyName": "Adib",
             "url": baseUrl,
             "image": absoluteImage,
             "jobTitle": [
                 "Creative Technologist",
+                "Game Developer",
+                "Content Creator",
                 "AI Architect",
                 "Web Developer",
-                "Game Developer",
-                "3D Artist",
-                "Brand Designer"
+                "3D Artist"
             ],
-            "description": "Creative Technologist and AI Architect with expertise in serious game development at Windesheim UAS, autonomous AI architectures, co-founder of Green D, and full-stack digital systems.",
-            "email": "mail@adii.be",
+            "description": "Creative Technologist, Game Developer, and Content Creator (AdibAKoyKi) with 2,000,000+ views and 10,000+ followers across Facebook, Instagram, and YouTube. Building serious games at 038GAMES (Windesheim UAS), AI systems, and co-founding Green D.",
+            "email": "hello@adii.be",
             "telephone": "+8801303031080",
             "address": {
                 "@type": "PostalAddress",
@@ -164,8 +164,9 @@ export default function SEO({
             "sameAs": [
                 "https://www.linkedin.com/in/md-rakibujjaman-adib/",
                 "https://github.com/MdRakibujjamanAdib/",
+                "https://www.youtube.com/@AdibAKoyKi",
                 "https://www.instagram.com/adibabroad/",
-                "https://www.facebook.com/100004915484562"
+                "https://www.facebook.com/AdibAKoyKi/"
             ],
             "knowsAbout": [
                 "Creative Technology",

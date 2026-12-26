@@ -208,17 +208,20 @@ export default function ContentCreator() {
   return (
     <>
       <SEO
-        title="Content Creator | Adib Abroad"
-        description="Travel vlogs, Erasmus scholarship guides, tech insights, and creative journeys across Europe by Md Rakibujjaman Adib."
+        title="Content Creator | AdibAKoyKi"
+        description="Official creator portfolio of Md Rakibujjaman Adib (AdibAKoyKi) — 2,000,000+ views and 10,000+ combined followers across Facebook, Instagram, and YouTube. Travel vlogs, Erasmus scholarship guides, tech insights, and brand collaborations."
         url="https://adii.be/cc"
         image="https://adii.be/images/blog/my-erasmus-scholarship-journey-netherlands.webp"
         customKeywords={[
-          'Adib Abroad',
+          'AdibAKoyKi',
           'adibakoyki',
           'Content Creator',
+          'Brand Collaborations',
           'Erasmus Scholarship',
           'International Student Vlog',
           'Europe Travel Vlogs',
+          'Game Developer',
+          'Creative Technologist',
         ]}
       />
 
