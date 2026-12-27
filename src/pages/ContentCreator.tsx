@@ -142,7 +142,8 @@ function AnimatedCounter({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   const prefersReducedMotion = useReducedMotion();
-  const [value, setValue] = useState(prefersReducedMotion ? target : 0);
+  // Initialize to `target` so SSR/prerendered HTML and no-JS crawlers see the real number.
+  const [value, setValue] = useState(target);
 
   useEffect(() => {
     if (!isInView) return;
@@ -153,6 +154,7 @@ function AnimatedCounter({
 
     let frameId = 0;
     const startTime = performance.now();
+    setValue(0);
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
