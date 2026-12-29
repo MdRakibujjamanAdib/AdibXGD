@@ -111,7 +111,7 @@ export default function SEO({
             ],
             "description": "Creative Technologist, Game Developer, and Content Creator (AdibAKoyKi) with 2,000,000+ views and 10,000+ followers across Facebook, Instagram, and YouTube. Building serious games at 038GAMES (Windesheim UAS), AI systems, and co-founding Green D.",
             "email": "hello@adii.be",
-            "telephone": "+8801303031080",
+            "telephone": "+31684344222",
             "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Dhaka",

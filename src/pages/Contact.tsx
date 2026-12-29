@@ -145,7 +145,7 @@ export default function Contact() {
                 href={`tel:${personalInfo.phone}`}
                 className="text-xs font-mono text-[var(--vb-text-muted)] hover:text-[#e62e05] transition-colors"
               >
-                (+880) 1303031080
+                +31 68 4344222
               </a>
             </div>
           </div>

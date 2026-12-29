@@ -5,7 +5,7 @@ export const personalInfo = {
   title: "AI Architect • Co-Founder of Green D • Creative Technologist",
   mission: "I build cinematic 3D visuals, AI-powered automation, and creative tools that feel futuristic, clean, and usable.",
   email: "hello@adii.be",
-  phone: "+8801303031080",
+  phone: "+31684344222",
   location: "Bangladesh",
   social: {
     linkedin: "https://www.linkedin.com/in/md-rakibujjaman-adib/",
