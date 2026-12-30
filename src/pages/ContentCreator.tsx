@@ -211,7 +211,7 @@ export default function ContentCreator() {
     <>
       <SEO
         title="Content Creator | AdibAKoyKi"
-        description="Official creator portfolio of Md Rakibujjaman Adib (AdibAKoyKi) — 2,000,000+ views and 10,000+ combined followers across Facebook, Instagram, and YouTube. Travel vlogs, Erasmus scholarship guides, tech insights, and brand collaborations."
+        description="Official creator portfolio of Md Rakibujjaman Adib (AdibAKoyKi) — 3,000,000+ views in the last 30 days and 10,000+ combined followers across Facebook, Instagram, and YouTube. Travel vlogs, Erasmus scholarship guides, tech insights, and brand collaborations."
         url="https://adii.be/cc"
         image="https://adii.be/images/blog/my-erasmus-scholarship-journey-netherlands.webp"
         customKeywords={[
@@ -804,10 +804,10 @@ export default function ContentCreator() {
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.1] bg-[#f6f7fa] dark:bg-white/[0.04] p-6">
                 <p className="text-[26px] sm:text-[24px] xl:text-[29px] font-bold tracking-[-0.03em] leading-none text-[#0e1011] dark:text-white tabular-nums whitespace-nowrap">
-                  <AnimatedCounter target={2000000} suffix="+" duration={1600} />
+                  <AnimatedCounter target={3000000} suffix="+" duration={1600} />
                 </p>
                 <p className="text-[13px] font-medium text-[#525866] dark:text-white/65 mt-2">
-                  Total views across platforms
+                  Total views (last 30 days)
                 </p>
               </div>
               <div className="rounded-2xl border border-black/[0.06] dark:border-white/[0.1] bg-[#f6f7fa] dark:bg-white/[0.04] p-6">
