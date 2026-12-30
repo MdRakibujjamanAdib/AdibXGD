@@ -25,11 +25,13 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 function App() {
   const location = useLocation();
 
-  // Scroll to top and track pageview on route change
+  // Scroll to top only on page/pathname change (not query param filter updates)
   React.useEffect(() => {
     window.scrollTo(0, 0);
+  }, [location.pathname]);
 
-    // Dynamic Google Analytics 4 page view tracking for client-side SPA routing
+  // Dynamic Google Analytics 4 page view tracking for client-side SPA routing
+  React.useEffect(() => {
     if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
       (window as any).gtag('event', 'page_view', {
         page_path: location.pathname + location.search,

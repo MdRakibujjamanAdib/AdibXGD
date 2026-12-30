@@ -2956,25 +2956,16 @@ a:focus-visible .vb-roll-track { transform: translateY(-50%); }
 
 
 
-/* The title starts left-aligned, then slides into the notch as the panel docks. */
-@media (min-width: 360px) and (max-width: 809px) {
-  .blog-search-panel { padding-top: 6px; }
-  .blog-search-heading { display: block; width: 100%; margin-inline: 0; }
-  .blog-search-heading h2 {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translate3d(var(--search-title-x, 0px), -50%, 0);
-    will-change: transform;
-    padding-inline: 0;
-    text-align: left;
-  }
-}
-@media (min-width: 360px) and (max-width: 439px) {
-  .blog-search-heading h2 { font-size: 14px; }
-}
-
 /* Static first-paint artwork matches the saved root theme before hydration. */
 .vb-toggle-initial-light { display: none; }
 html[data-theme="light"] .vb-toggle-initial-light { display: block; }
 html[data-theme="light"] .vb-toggle-initial-dark { display: none; }
+
+/* Hide native scrollbars on horizontal pill strips while keeping scrollability */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -74,7 +74,7 @@ export default function ProjectThumbnailSlideshow({
       </AnimatePresence>
 
       {showIndicators && slides.length > 1 && (
-        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 pointer-events-auto">
+        <div className="absolute bottom-3 left-3 sm:left-1/2 sm:-translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 pointer-events-auto">
           {slides.map((_, i) => (
             <button
               key={i}
@@ -85,10 +85,10 @@ export default function ProjectThumbnailSlideshow({
                 setIndex(i);
               }}
               aria-label={`Go to slide ${i + 1}`}
-              className={`w-1.5 h-1.5 rounded-full transition-all duration-300 focus:outline-none ${
+              className={`h-1.5 rounded-full transition-all duration-300 focus:outline-none ${
                 i === index % slides.length
-                  ? 'bg-[#e62e05] w-3 scale-110'
-                  : 'bg-white/40 hover:bg-white/80'
+                  ? 'bg-[#e62e05] w-3.5'
+                  : 'bg-white/40 hover:bg-white/80 w-1.5'
               }`}
             />
           ))}

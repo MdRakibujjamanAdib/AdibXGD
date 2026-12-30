@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
@@ -20,38 +20,83 @@ export default function Blogs() {
   const urlCategory = searchParams.get('category');
   const urlQuery = searchParams.get('q');
 
+  const reducedMotion = useReducedMotion();
   // Filter & Search states
   const [selectedCategory, setSelectedCategory] = useState<string>(urlCategory || 'All');
   const [searchQuery, setSearchQuery] = useState<string>(urlQuery || '');
+  const [isDocked, setIsDocked] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const searchPanelRef = useRef<HTMLElement>(null);
   const searchAnchorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const panel = searchPanelRef.current;
-    if (!panel) return;
     const anchor = searchAnchorRef.current;
-    const heading = panel.querySelector('h2');
-    const row = panel.querySelector('.blog-search-heading');
-    if (!anchor || !heading || !row) return;
+    if (!panel || !anchor) return;
+    const heading = panel.querySelector('.blog-filter-title') as HTMLElement | null;
+    const row = panel.querySelector('.blog-search-heading') as HTMLElement | null;
+    if (!heading || !row) return;
+
     let frame = 0;
     let naturalTop = 0;
     let dockTop = 12;
     let travel = 0;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let dockedRef = false;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileQuery = window.matchMedia('(max-width: 809px)');
+
     const update = () => {
       frame = 0;
+      if (!mobileQuery.matches) {
+        heading.style.setProperty('--search-title-x', '0px');
+        if (dockedRef) {
+          dockedRef = false;
+          setIsDocked(false);
+          setFiltersOpen(false);
+        }
+        return;
+      }
       const distance = naturalTop - window.scrollY - dockTop;
-      const progress = reducedMotion.matches ? Number(distance <= 1) : Math.max(0, Math.min(1, 1 - distance / 100));
+      const progress = reduced.matches
+        ? Number(distance <= 1)
+        : Math.max(0, Math.min(1, 1 - distance / 90));
       heading.style.setProperty('--search-title-x', `${progress * travel}px`);
+
+      const nextDocked = dockedRef ? distance <= 28 : distance <= 10;
+      if (nextDocked !== dockedRef) {
+        dockedRef = nextDocked;
+        setIsDocked(nextDocked);
+        if (nextDocked) setFiltersOpen(false);
+      }
     };
+
     const measure = () => {
+      if (!mobileQuery.matches) {
+        travel = 0;
+        heading.style.setProperty('--search-title-x', '0px');
+        return;
+      }
       naturalTop = anchor.getBoundingClientRect().top + window.scrollY;
       dockTop = parseFloat(getComputedStyle(panel).top) || 12;
-      travel = row.clientWidth / 2 + 36 - heading.getBoundingClientRect().width / 2;
+      const rowRect = row.getBoundingClientRect();
+      const nav = document.querySelector('.vb-nav');
+      const menu = document.querySelector('.vb-menu');
+      if (nav && menu) {
+        const navRect = nav.getBoundingClientRect();
+        const menuRect = menu.getBoundingClientRect();
+        const notchCenter = (navRect.right + menuRect.left) / 2;
+        const rowCenter = rowRect.left + rowRect.width / 2;
+        travel = notchCenter - rowCenter;
+      } else {
+        travel = 0;
+      }
       update();
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
     const observer = new ResizeObserver(measure);
     observer.observe(row);
     observer.observe(heading);
@@ -59,13 +104,16 @@ export default function Blogs() {
     document.fonts.ready.then(() => { if (panel.isConnected) measure(); });
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', measure);
-    reducedMotion.addEventListener('change', schedule);
+    reduced.addEventListener('change', schedule);
+    mobileQuery.addEventListener('change', schedule);
+
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', measure);
-      reducedMotion.removeEventListener('change', schedule);
+      reduced.removeEventListener('change', schedule);
+      mobileQuery.removeEventListener('change', schedule);
     };
   }, []);
 
@@ -119,9 +167,28 @@ export default function Blogs() {
   // Active display blog priority: hovered > active > first filtered > first blog
   const currentDisplayBlog = hoveredBlog || activeBlog || filteredBlogs[0] || blogs[0] || null;
 
+  const scrollToResults = () => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const anchor = searchAnchorRef.current;
+        const panel = searchPanelRef.current;
+        if (!anchor || !panel) return;
+        const dockTop = parseFloat(getComputedStyle(panel).top) || 12;
+        const targetTop = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - dockTop + 12);
+        if (Math.abs(window.scrollY - targetTop) > 4) {
+          window.scrollTo({
+            top: targetTop,
+            behavior: reducedMotion ? 'auto' : 'smooth',
+          });
+        }
+      });
+    });
+  };
+
   // Category selection handler
   const handleCategorySelect = (category: string) => {
     setSelectedCategory(category);
+    if (isDocked) setFiltersOpen(false);
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
       if (category === 'All') {
@@ -131,6 +198,7 @@ export default function Blogs() {
       }
       return next;
     });
+    scrollToResults();
   };
 
   // Search input handler
@@ -226,12 +294,12 @@ export default function Blogs() {
         {/* Sticky Search & Category Filter Section (Exact Services Pattern: Centered in notch on <810px, left-aligned on desktop) */}
         <section
           ref={searchPanelRef}
-          className="blog-search-panel sticky top-3 z-20 rounded-[20px] pt-12 min-[440px]:pt-1.5 min-[810px]:pt-14 xl:pt-6 pb-5 px-4 sm:px-6 md:px-8 bg-[var(--vb-panel)] text-[var(--vb-text)] border border-[var(--vb-border)] shadow-none backdrop-blur-md transition-colors duration-300 mb-6 md:mb-8"
+          className="blog-search-panel sticky top-3 z-20 rounded-[20px] pt-0 min-[810px]:pt-14 xl:pt-6 pb-0 min-[810px]:pb-5 px-2.5 sm:px-6 md:px-8 bg-[#0e1011] dark:bg-white text-white dark:text-[#0e1011] border border-white/10 dark:border-black/10 shadow-none backdrop-blur-md transition-colors duration-300"
           aria-label="Filter blog articles"
         >
           {/* Top gap mask: seamlessly covers any blog content scrolling into the top 12px viewport gap */}
           <div
-            className="absolute -top-3 left-0 right-0 h-3 bg-[var(--vb-bg)] pointer-events-none z-30 transition-colors duration-300"
+            className="absolute -top-4 left-0 right-0 h-4 bg-[var(--vb-bg)] pointer-events-none z-30 transition-colors duration-300"
             aria-hidden="true"
           />
 
@@ -255,20 +323,19 @@ export default function Blogs() {
             </svg>
           </div>
 
-          {/* Top Notch Row:
-              - Mobile (<440px): centered below top tabs
-              - Tablet notch (440px-809px): centered inside notch between ADIB & Menu tabs
-              - Desktop (>=810px): left-aligned cleanly
-          */}
-          <div className="blog-search-heading relative w-full min-h-[37px] flex items-center justify-center min-[810px]:justify-start mb-2 sm:mb-4">
-            <h2 className="text-sm min-[440px]:text-base sm:text-lg xl:text-2xl font-bold tracking-tight text-[var(--vb-text)] whitespace-nowrap text-center min-[810px]:text-left px-2 transition-colors duration-300">
+          {/* Top Notch Row: Title & Active Count / Reset */}
+          <div className="blog-search-heading relative w-full h-[37px] flex items-center justify-center min-[810px]:justify-start min-[810px]:mb-3">
+            <h2
+              className="blog-filter-title text-[12px] min-[400px]:text-[13px] min-[440px]:text-sm sm:text-lg xl:text-2xl font-bold leading-none tracking-tight text-white dark:text-[#0e1011] whitespace-nowrap text-center min-[810px]:text-left px-1 will-change-transform transition-colors duration-300"
+              style={{ transform: 'translate3d(var(--search-title-x, 0px), 0, 0)' }}
+            >
               Search articles
             </h2>
             {isFiltered && (
               <button
                 type="button"
                 onClick={clearFilters}
-                className="max-[439px]:hidden absolute right-0 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 text-xs text-[#e62e05] hover:underline cursor-pointer font-medium px-2"
+                className="hidden min-[810px]:inline-flex absolute right-0 top-1/2 -translate-y-1/2 items-center gap-1.5 text-xs text-[#e62e05] hover:underline cursor-pointer font-medium px-2"
               >
                 <X size={12} />
                 <span>Reset ({filteredBlogs.length})</span>
@@ -276,76 +343,110 @@ export default function Blogs() {
             )}
           </div>
 
-          {/* Sleek Integrated Search Bar */}
-          <div className="relative">
-            <Search
-              size={15}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--vb-text-muted)] pointer-events-none"
-            />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              onFocus={() => setFiltersOpen(true)}
-              onClick={() => setFiltersOpen(true)}
-              onKeyDown={(event) => { if (event.key === 'Escape') setFiltersOpen(false); }}
-              placeholder="Search articles by title, topic, or keyword..."
-              className="w-full pl-10 pr-24 py-2.5 rounded-xl bg-[var(--vb-subpanel)] border border-[var(--vb-border)] text-base min-[810px]:text-sm text-[var(--vb-text)] placeholder:text-[var(--vb-text-muted)] focus:outline-none focus:border-[#e62e05] transition-all font-sans"
-              aria-label="Search articles"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => handleSearchChange('')}
-                className="absolute right-12 top-1/2 -translate-y-1/2 p-1 text-[var(--vb-text-muted)] hover:text-[var(--vb-text)] cursor-pointer"
-                aria-label="Clear search"
-              >
-                <X size={14} />
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setFiltersOpen(value => !value)}
-              aria-label="Toggle category filters"
-              aria-expanded={filtersOpen}
-              aria-controls="blog-category-filters"
-              className={`absolute right-2 top-1/2 -translate-y-1/2 grid place-items-center w-8 h-8 rounded-lg border cursor-pointer transition-colors ${filtersOpen || selectedCategory !== 'All' ? 'text-[#e62e05] border-[#e62e05]/30 bg-[#e62e05]/5' : 'text-[var(--vb-text-muted)] border-transparent hover:bg-[var(--vb-panel)]'}`}
-            >
-              <SlidersHorizontal size={17} aria-hidden="true" />
-              {selectedCategory !== 'All' && <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#e62e05]" />}
-            </button>
-          </div>
-
-          {isFiltered && (
-            <button type="button" onClick={clearFilters} className="min-[440px]:hidden flex items-center gap-1.5 ml-auto mt-2 text-xs text-[#e62e05] cursor-pointer">
-              <X size={12} aria-hidden="true" /> Reset ({filteredBlogs.length})
-            </button>
-          )}
-
-          {/* Category Filter Pills (Exact dashed-border aesthetic, matching Services page) */}
-          <div id="blog-category-filters" hidden={!filtersOpen}>
-          <div className="flex flex-wrap gap-2 sm:gap-2.5 justify-center min-[810px]:justify-start pt-3.5" role="group" aria-label="Categories">
-            {categories.map((category) => {
-              const isActive = selectedCategory === category;
-              return (
+          {/* Search Bar + Mobile Docked Filter Toggle Row */}
+          <div className="flex items-center gap-2 py-2.5 min-[810px]:py-0 min-[810px]:mb-3.5">
+            <div className="relative flex-1 min-w-0">
+              <Search
+                size={15}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/60 dark:text-black/55 pointer-events-none"
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                onKeyDown={(event) => { if (event.key === 'Escape') setFiltersOpen(false); }}
+                placeholder="Search articles by title, topic, or keyword..."
+                className="w-full pl-10 pr-9 py-2 rounded-[10px] bg-white/10 dark:bg-black/5 border border-white/20 dark:border-black/15 text-xs sm:text-sm text-white dark:text-[#0e1011] placeholder:text-white/55 dark:placeholder:text-black/50 focus:outline-none focus:border-[#e62e05] transition-all font-sans"
+                aria-label="Search articles"
+              />
+              {searchQuery && (
                 <button
-                  key={category}
                   type="button"
-                  data-tag={category}
-                  onClick={() => handleCategorySelect(category)}
-                  className={`vb-tag-pill px-3.5 py-1.5 rounded-[8px] text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer select-none ${
-                    isActive
-                      ? 'active bg-[#e62e05] text-white border-transparent shadow-md shadow-[#e62e05]/30 font-semibold'
-                      : 'bg-transparent text-[var(--vb-text)] border border-dashed border-[var(--vb-border)] hover:border-[var(--vb-text)]'
-                  }`}
-                  aria-pressed={isActive}
+                  onClick={() => handleSearchChange('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-white/60 dark:text-black/55 hover:text-white dark:hover:text-[#0e1011] cursor-pointer"
+                  aria-label="Clear search"
                 >
-                  {category}
+                  <X size={14} />
                 </button>
-              );
-            })}
+              )}
+            </div>
+
+            {/* Filter Toggle Button (mobile docked only) */}
+            <AnimatePresence initial={false}>
+              {isDocked && (
+                <motion.button
+                  key="blog-filter-toggle"
+                  type="button"
+                  initial={reducedMotion ? false : { opacity: 0, width: 0, scale: 0.9, filter: 'blur(6px)' }}
+                  animate={{ opacity: 1, width: 'auto', scale: 1, filter: 'blur(0px)' }}
+                  exit={reducedMotion ? undefined : { opacity: 0, width: 0, scale: 0.9, filter: 'blur(6px)' }}
+                  transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => setFiltersOpen((prev) => !prev)}
+                  aria-expanded={filtersOpen}
+                  aria-controls="blog-category-filters"
+                  aria-label={filtersOpen ? 'Hide category filters' : 'Show category filters'}
+                  className={`min-[810px]:hidden relative shrink-0 h-[34px] px-3 rounded-[10px] inline-flex items-center justify-center gap-1.5 text-xs font-medium leading-none overflow-hidden cursor-pointer select-none border transition-colors duration-200 ${
+                    filtersOpen || selectedCategory !== 'All'
+                      ? 'bg-[#e62e05] text-white border-transparent'
+                      : 'bg-white/10 dark:bg-black/5 text-white dark:text-[#0e1011] border-white/20 dark:border-black/15'
+                  }`}
+                >
+                  <SlidersHorizontal size={13} strokeWidth={2} />
+                  <span className="whitespace-nowrap">Filter</span>
+                  {selectedCategory !== 'All' && !filtersOpen && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0" />
+                  )}
+                </motion.button>
+              )}
+            </AnimatePresence>
           </div>
-          </div>
+
+          {/* Category Filter Pills (always visible on desktop or when not docked; expandable via Filter button when docked on mobile) */}
+          <motion.div
+            id="blog-category-filters"
+            initial={false}
+            animate={{
+              height: !isDocked || filtersOpen ? 'auto' : 0,
+              opacity: !isDocked || filtersOpen ? 1 : 0,
+            }}
+            transition={{ duration: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden min-[810px]:overflow-visible min-[810px]:!h-auto min-[810px]:!opacity-100"
+          >
+            <motion.div
+              animate={
+                reducedMotion
+                  ? undefined
+                  : {
+                      filter: !isDocked || filtersOpen ? 'blur(0px)' : 'blur(10px)',
+                      y: !isDocked || filtersOpen ? 0 : -8,
+                    }
+              }
+              transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-wrap gap-2 pb-2.5 min-[810px]:pb-0 sm:gap-2.5 justify-center min-[810px]:justify-start"
+              role="group"
+              aria-label="Categories"
+            >
+              {categories.map((category) => {
+                const isActive = selectedCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    data-tag={category}
+                    onClick={() => handleCategorySelect(category)}
+                    className={`vb-tag-pill shrink-0 whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-[10px] text-xs sm:text-sm font-medium leading-none transition-colors duration-200 cursor-pointer select-none ${
+                      isActive
+                        ? 'active bg-[#e62e05] text-white border border-transparent font-semibold'
+                        : 'bg-transparent text-white dark:text-[#0e1011] border border-dashed border-white/40 dark:border-black/30 hover:border-white dark:hover:border-[#0e1011]'
+                    }`}
+                    aria-pressed={isActive}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </motion.div>
+          </motion.div>
         </section>
 
         {/* Clean Blog Posts Grid */}
