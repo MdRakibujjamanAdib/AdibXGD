@@ -29,7 +29,7 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/hire-graphic-designer-bangladesh-800.webp",
   "coverImageAlt": "Eid Mubarak typography and poster design by Adib",
   "imageSource": "/images/projects/eid-mubarak-typography-festive-poster.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
   "imageLicense": "Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.",
   "tableOfContents": [
     {

@@ -16,7 +16,7 @@ const blog: Blog = {
     role: "3D CGI Artist & Lighting Specialist",
     avatar: "/MdRakibujamanAdib.jpg",
     bio: "Technical Artist and 3D Visualizer specializing in Chaos V-Ray light transport algorithms, volumetric lighting pipelines, and photorealistic CGI.",
-    url: "https://adibx.me/about"
+    url: "https://adii.be/about"
   },
   coverImage: "/images/projects/vray-god-rays.jpg",
   coverImageAlt: "Chaos V-Ray volumetric lighting and atmospheric god rays render",
@@ -159,7 +159,7 @@ const blog: Blog = {
     meta: [
       { name: "description", content: "Simulating volumetric fog and atmospheric scattering in Chaos V-Ray: Participating media physics, Mie phase functions, and crepuscular god rays." },
       { property: "og:title", content: "Simulating Volumetric Fog & Atmospheric Light Scattering in Chaos V-Ray" },
-      { property: "og:image", content: "https://adibx.me/images/projects/vray-god-rays.jpg" }
+      { property: "og:image", content: "https://adii.be/images/projects/vray-god-rays.jpg" }
     ]
   }
 };

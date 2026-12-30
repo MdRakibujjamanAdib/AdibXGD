@@ -29,7 +29,7 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/logo-design-vs-brand-identity-800.webp",
   "coverImageAlt": "Green D visual identity applications",
   "imageSource": "/images/projects/green-d-branding.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
   "imageLicense": "Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.",
   "tableOfContents": [
     {

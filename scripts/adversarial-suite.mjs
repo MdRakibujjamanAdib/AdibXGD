@@ -48,7 +48,7 @@ function probeAdibxServer(url, timeoutMs = 1500) {
             const up = Boolean(res.statusCode && res.statusCode < 500);
             const isAdibx = up && (
               body.includes('Md Rakibujjaman Adib') ||
-              body.includes('adibx.me') ||
+              body.includes('adii.be') ||
               body.includes('vb-hero')
             );
             resolve({ up, isAdibx, statusCode: res.statusCode });
@@ -71,7 +71,7 @@ async function ensureLocalServer() {
   const existing = await probeAdibxServer(BASE_URL, 1200);
   if (existing.up) {
     if (!existing.isAdibx) {
-      throw new Error(`Port ${SERVER_PORT} is occupied by a non-ADIBX.ME server (status ${existing.statusCode}).`);
+      throw new Error(`Port ${SERVER_PORT} is occupied by a non-ADII.BE server (status ${existing.statusCode}).`);
     }
     return null;
   }

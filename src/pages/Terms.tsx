@@ -148,7 +148,7 @@ export default function Terms() {
     <>
       <SEO
         title="Terms & Conditions | Commercial Terms"
-        description="Terms and Conditions for Md Rakibujjaman Adib (adibx.me) — covering Copyright & Intellectual Property, Startup Free Prototype Initiative, Milestone Payment Policies, and Maintenance Scope."
+        description="Terms and Conditions for Md Rakibujjaman Adib (adii.be) — covering Copyright & Intellectual Property, Startup Free Prototype Initiative, Milestone Payment Policies, and Maintenance Scope."
       />
 
       <PortfolioLayout
@@ -169,7 +169,7 @@ export default function Terms() {
             <strong className="text-[var(--vb-text)] font-semibold">Last Updated:</strong> {lastUpdated}
           </p>
           <p className="text-base sm:text-lg text-[var(--vb-text-muted)] leading-relaxed font-sans max-w-3xl">
-            These terms govern your access to <strong className="text-[var(--vb-text)]">adibx.me</strong> and outline the commercial policies, intellectual property protections, milestone payment schedules, and maintenance scope for engineering and design engagements with <strong className="text-[var(--vb-text)]">Md Rakibujjaman Adib</strong>.
+            These terms govern your access to <strong className="text-[var(--vb-text)]">adii.be</strong> and outline the commercial policies, intellectual property protections, milestone payment schedules, and maintenance scope for engineering and design engagements with <strong className="text-[var(--vb-text)]">Md Rakibujjaman Adib</strong>.
           </p>
         </section>
 
@@ -230,7 +230,7 @@ export default function Terms() {
           <div className="vb-prose max-w-none">
             <h2 id="overview">1. Overview &amp; Acceptance</h2>
             <p>
-              Welcome to <strong>adibx.me</strong>, the personal portfolio and independent digital engineering practice of <strong>Md Rakibujjaman Adib</strong>. By browsing this website, submitting a project inquiry, or entering into a commercial engagement, you agree to be bound by the terms set out below.
+              Welcome to <strong>adii.be</strong>, the personal portfolio and independent digital engineering practice of <strong>Md Rakibujjaman Adib</strong>. By browsing this website, submitting a project inquiry, or entering into a commercial engagement, you agree to be bound by the terms set out below.
             </p>
             <p>
               For information on how visitor and client data is handled, please review our{' '}
@@ -314,7 +314,7 @@ export default function Terms() {
                 <strong>Prohibited Uses:</strong> Automated scraping, unauthorized mirroring, or commercial redistribution of any 3D renders, case studies, or technical articles without prior written consent is strictly prohibited.
               </li>
               <li>
-                <strong>Permitted Educational Use:</strong> Referencing project breakdowns or technical articles for non-commercial academic or educational discussion is permitted with clear attribution and a canonical link back to <code>adibx.me</code>.
+                <strong>Permitted Educational Use:</strong> Referencing project breakdowns or technical articles for non-commercial academic or educational discussion is permitted with clear attribution and a canonical link back to <code>adii.be</code>.
               </li>
             </ul>
 

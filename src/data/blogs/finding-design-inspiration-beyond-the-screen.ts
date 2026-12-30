@@ -29,7 +29,7 @@ const blog: Blog = {
   "coverImageAlt": "Md Rakibujjaman Adib standing in front of the Eiffel Tower in Paris",
   "imageSource": "/images/travel/md-rakibujjaman-adib-eiffel-tower-paris-edited.webp",
   "imageCredit": "Md Rakibujjaman Adib",
-  "imageLicense": "Author-supplied photograph for ADIBX.ME.",
+  "imageLicense": "Author-supplied photograph for ADII.BE.",
   "tableOfContents": [
     {
       "id": "start-with-attention",

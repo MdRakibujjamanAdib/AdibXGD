@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ExternalLink,
@@ -12,6 +11,7 @@ import {
 import PortfolioLayout from '../components/layout/PortfolioLayout';
 import SEO from '../components/SEO';
 import { StudioLottieIcon } from '../components/ui/StudioAnimatedIcons';
+import { personalInfo } from '../data/content';
 
 // Default portrait photo for Adib (normal mode)
 const NORMAL_MODE_PHOTO = '/MdRakibujamanAdib.webp?v=1';
@@ -442,13 +442,15 @@ export default function About() {
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-[var(--vb-border)]">
-            <Link
-              to="/contact"
+            <a
+              href={`https://wa.me/${personalInfo.phone.replace(/[^0-9]/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[var(--vb-border)] bg-[var(--vb-card-inset)] text-[var(--vb-text)] font-semibold text-sm hover:border-[var(--vb-text)] hover:-translate-y-0.5 transition-all duration-300"
             >
               <span>Chat Now</span>
               <ArrowUpRight size={15} />
-            </Link>
+            </a>
           </div>
         </section>
 

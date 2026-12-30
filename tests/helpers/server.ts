@@ -11,7 +11,7 @@ let distServerUrl = 'http://localhost:4173';
 
 const ADIBX_MARKERS = [
   'Md Rakibujjaman Adib',
-  'adibx.me',
+  'adii.be',
   'vb-hero',
   'ADIB X ME',
 ];
@@ -174,7 +174,7 @@ export async function ensureServer(port = 3000, maxWaitMs = 30000): Promise<stri
   if (existing.up) {
     if (!existing.isAdibx) {
       throw new Error(
-        `Port ${port} is already occupied by a non-ADIBX.ME process (status ${existing.statusCode}). Refusing to hijack.`
+        `Port ${port} is already occupied by a non-ADII.BE process (status ${existing.statusCode}). Refusing to hijack.`
       );
     }
     return serverUrl;
@@ -274,7 +274,7 @@ export async function ensureDistServer(port = 4173, maxWaitMs = 15000): Promise<
   if (existing.up) {
     if (!existing.isAdibx) {
       throw new Error(
-        `Port ${port} is already occupied by a non-ADIBX.ME process (status ${existing.statusCode}). Refusing to hijack.`
+        `Port ${port} is already occupied by a non-ADII.BE process (status ${existing.statusCode}). Refusing to hijack.`
       );
     }
     return distServerUrl;
@@ -347,7 +347,7 @@ export async function ensureDistServer(port = 4173, maxWaitMs = 15000): Promise<
   const probe = await probeServer(distServerUrl, 2000);
   if (!probe.isAdibx) {
     stopDistServer();
-    throw new Error(`Static dist server on ${distServerUrl} did not serve valid ADIBX.ME HTML`);
+    throw new Error(`Static dist server on ${distServerUrl} did not serve valid ADII.BE HTML`);
   }
 
   return distServerUrl;

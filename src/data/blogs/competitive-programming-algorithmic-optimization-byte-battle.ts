@@ -16,7 +16,7 @@ const blog: Blog = {
     role: "Byte Battle Champion & Software Engineer",
     avatar: "/MdRakibujamanAdib.jpg",
     bio: "Champion of Byte Battle Programming Contest 2025 and 6x podium winner in software engineering and competitive algorithmic challenges.",
-    url: "https://adibx.me/about"
+    url: "https://adii.be/about"
   },
   coverImage: "/images/byte-battle-championship-honours.webp",
   coverImageAlt: "Md Rakibujjaman Adib celebrating Byte Battle Programming Contest championship victory",
@@ -159,7 +159,7 @@ int solveTSP(int mask, int u, int n, const std::vector&lt;std::vector&lt;int&gt;
     meta: [
       { name: "description", content: "Lessons from winning the Byte Battle Championship: Time-space complexity, dynamic programming state compression, cache locality, and algorithmic discipline." },
       { property: "og:title", content: "Algorithmic Optimization Under Pressure: Lessons from Winning the Byte Battle Championship" },
-      { property: "og:image", content: "https://adibx.me/images/byte-battle-championship-honours.webp" }
+      { property: "og:image", content: "https://adii.be/images/byte-battle-championship-honours.webp" }
     ]
   }
 };

@@ -50,9 +50,9 @@ describe('Tier 4: Real-World Application Scenarios (13 Workflows: TC-T4-WF-01 to
       : `/projects/${getProjectIds()[0]}`;
 
     const targets = [
-      { route: '/', expectedCanonical: 'https://adibx.me' },
-      { route: '/services', expectedCanonical: 'https://adibx.me/services' },
-      { route: projectRoute, expectedCanonical: `https://adibx.me${projectRoute}` },
+      { route: '/', expectedCanonical: 'https://adii.be' },
+      { route: '/services', expectedCanonical: 'https://adii.be/services' },
+      { route: projectRoute, expectedCanonical: `https://adii.be${projectRoute}` },
     ];
 
     for (const target of targets) {
@@ -70,7 +70,7 @@ describe('Tier 4: Real-World Application Scenarios (13 Workflows: TC-T4-WF-01 to
       const rawJsonLd = extractJsonLdFromHtml(res.body);
       assert.ok(rawJsonLd.some((obj) => Array.isArray(obj['@graph'])), `${target.route} must emit unified @graph JSON-LD in initial HTML`);
       const nodes = flattenGraphNodes(rawJsonLd);
-      assert.ok(nodes.some((n) => n['@id'] === 'https://adibx.me/#person'), `${target.route} missing #person in @graph`);
+      assert.ok(nodes.some((n) => n['@id'] === 'https://adii.be/#person'), `${target.route} missing #person in @graph`);
     }
   });
 
@@ -81,8 +81,8 @@ describe('Tier 4: Real-World Application Scenarios (13 Workflows: TC-T4-WF-01 to
     const llmsRes = await httpRequest(`${distUrl}/llms.txt`);
     assert.strictEqual(llmsRes.statusCode, 200);
     assert.ok(llmsRes.body.includes('Md Rakibujjaman Adib'));
-    assert.ok(llmsRes.body.includes('https://adibx.me/#person'));
-    assert.ok(llmsRes.body.includes('https://adibx.me/services'));
+    assert.ok(llmsRes.body.includes('https://adii.be/#person'));
+    assert.ok(llmsRes.body.includes('https://adii.be/services'));
 
     const robotsRes = await httpRequest(`${distUrl}/robots.txt`);
     assert.strictEqual(robotsRes.statusCode, 200);
@@ -91,7 +91,7 @@ describe('Tier 4: Real-World Application Scenarios (13 Workflows: TC-T4-WF-01 to
 
     const sitemapValidation = validateSitemapFile(path.join(DIST_DIR, 'sitemap.xml'));
     assert.strictEqual(sitemapValidation.isValid, true);
-    assert.ok(sitemapValidation.urls.some((u) => u.loc === 'https://adibx.me/services'));
+    assert.ok(sitemapValidation.urls.some((u) => u.loc === 'https://adii.be/services'));
 
     const svcRes = await httpRequest(`${distUrl}/services`);
     assert.strictEqual(svcRes.statusCode, 200);
@@ -124,9 +124,9 @@ describe('Tier 4: Real-World Application Scenarios (13 Workflows: TC-T4-WF-01 to
 
       assert.ok(ogTitle && ogTitle.length > 5, `Missing og:title on ${route}`);
       assert.ok(ogDesc && ogDesc.length > 20, `Missing og:description on ${route}`);
-      assert.ok(ogImage?.startsWith('https://adibx.me/'), `og:image must be absolute on ${route}, got ${ogImage}`);
+      assert.ok(ogImage?.startsWith('https://adii.be/'), `og:image must be absolute on ${route}, got ${ogImage}`);
       assert.strictEqual(twCard, 'summary_large_image');
-      assert.ok(twImage?.startsWith('https://adibx.me/'), `twitter:image must be absolute on ${route}`);
+      assert.ok(twImage?.startsWith('https://adii.be/'), `twitter:image must be absolute on ${route}`);
     }
   });
 
@@ -306,7 +306,7 @@ describe('Tier 4: Real-World Application Scenarios (13 Workflows: TC-T4-WF-01 to
     // SPA transition to /about
     await browser.click('.vb-nav-links a[href="/about"]', 0);
     await browser.waitForCondition(`window.location.pathname === '/about' && document.title.includes('About')`, 5000);
-    assert.strictEqual(await browser.getCanonicalHref(), 'https://adibx.me/about');
+    assert.strictEqual(await browser.getCanonicalHref(), 'https://adii.be/about');
   });
 
   // ==========================================================================
@@ -382,6 +382,6 @@ describe('Tier 4: Real-World Application Scenarios (13 Workflows: TC-T4-WF-01 to
     const reports = findAuditReportFiles();
     assert.ok(reports.length > 0, 'Final comprehensive audit report must be delivered in codebase');
     const reportContent = fs.readFileSync(reports[0], 'utf-8');
-    assert.ok(reportContent.includes('https://adibx.me') && reportContent.length >= 1500);
+    assert.ok(reportContent.includes('https://adii.be') && reportContent.length >= 1500);
   });
 });

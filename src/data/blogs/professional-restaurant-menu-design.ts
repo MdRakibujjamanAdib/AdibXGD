@@ -29,7 +29,7 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/professional-restaurant-menu-design-800.webp",
   "coverImageAlt": "Green D stationery identity design, illustrating print layout work",
   "imageSource": "/images/projects/green-d-id-card.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
   "imageLicense": "Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.",
   "tableOfContents": [
     {

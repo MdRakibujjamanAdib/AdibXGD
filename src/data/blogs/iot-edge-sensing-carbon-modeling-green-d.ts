@@ -16,7 +16,7 @@ const blog: Blog = {
     role: "Co-Founder & Full-Stack Architect",
     avatar: "/MdRakibujamanAdib.jpg",
     bio: "Co-Founder and Full-Stack Architect of Green D, developing carbon footprint intelligence through edge IoT smart home telemetry and computer vision.",
-    url: "https://adibx.me/about"
+    url: "https://adii.be/about"
   },
   coverImage: "/images/projects/green-d-carbon-tracker-home.webp",
   coverImageAlt: "Green D IoT Smart Home Carbon Footprint Tracker App",
@@ -272,7 +272,7 @@ export function calculateEdgeCarbonCost(edge: RouteEdge): number {
     meta: [
       { name: "description", content: "Engineering Green D: Real-time IoT power telemetry, computer vision receipt OCR, carbon-weighted routing, and predictive emission analytics." },
       { property: "og:title", content: "Engineering Green D: Real-Time IoT Power Telemetry, Receipt OCR Parsing, and Predictive Carbon Modeling" },
-      { property: "og:image", content: "https://adibx.me/images/projects/green-d-carbon-tracker-home.webp" }
+      { property: "og:image", content: "https://adii.be/images/projects/green-d-carbon-tracker-home.webp" }
     ]
   }
 };

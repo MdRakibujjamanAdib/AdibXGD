@@ -30,7 +30,7 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/hire-web-developer-netherlands-800.webp",
   "coverImageAlt": "EverGreen Token interface design from Adib’s portfolio",
   "imageSource": "/images/projects/evergreen-token-ui-ux-design-screen-03.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
   "imageLicense": "Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.",
   "tableOfContents": [
     {

@@ -248,7 +248,7 @@ export default function BlogDetails() {
     <>
       <SEO
         title={blog.title}
-        url={`https://adibx.me/blogs/${blog.slug}`}
+        url={`https://adii.be/blogs/${blog.slug}`}
         description={blog.description || blog.summary}
         image={blog.coverImage || blog.image}
         type="article"

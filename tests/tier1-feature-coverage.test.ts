@@ -325,8 +325,8 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       assert.strictEqual(validation.isValid, true, `Invalid sitemap.xml: ${validation.errors.join('; ')}`);
       const locs = new Set(validation.urls.map((u) => u.loc));
       for (const route of getAllPublicRoutes()) {
-        const expected = route === '/' ? 'https://adibx.me' : `https://adibx.me${route}`;
-        assert.ok(locs.has(expected) || (route === '/' && locs.has('https://adibx.me/')), `Sitemap missing route ${expected}`);
+        const expected = route === '/' ? 'https://adii.be' : `https://adii.be${route}`;
+        assert.ok(locs.has(expected) || (route === '/' && locs.has('https://adii.be/')), `Sitemap missing route ${expected}`);
       }
     });
 
@@ -344,7 +344,7 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       }
     });
 
-    it('E2E-T1-F06-04: robots.txt declares Sitemap pointing to https://adibx.me/sitemap.xml', () => {
+    it('E2E-T1-F06-04: robots.txt declares Sitemap pointing to https://adii.be/sitemap.xml', () => {
       const content = fs.readFileSync(path.join(PUBLIC_DIR, 'robots.txt'), 'utf-8');
       assert.match(content, /Sitemap:\s*https:\/\/adibx\.me\/sitemap\.xml/i);
     });
@@ -356,9 +356,9 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       assert.ok(fs.existsSync(distLlms), 'dist/llms.txt must exist');
       const content = fs.readFileSync(publicLlms, 'utf-8');
       assert.ok(content.includes('Md Rakibujjaman Adib'), 'llms.txt must identify Md Rakibujjaman Adib');
-      assert.ok(content.includes('https://adibx.me/#person'), 'llms.txt must reference canonical #person ID');
-      assert.ok(content.includes('https://adibx.me/services'), 'llms.txt must list /services');
-      assert.ok(content.includes('https://adibx.me/projects'), 'llms.txt must list /projects');
+      assert.ok(content.includes('https://adii.be/#person'), 'llms.txt must reference canonical #person ID');
+      assert.ok(content.includes('https://adii.be/services'), 'llms.txt must list /services');
+      assert.ok(content.includes('https://adii.be/projects'), 'llms.txt must list /projects');
     });
   });
 
@@ -384,8 +384,8 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
         const meta = getRouteMetadata(route);
         assert.ok(meta?.title && meta.title.length > 0, `title missing for ${route}`);
         assert.ok(meta?.description && meta.description.length > 20, `description missing for ${route}`);
-        assert.ok(meta?.canonicalUrl?.startsWith('https://adibx.me'), `canonicalUrl invalid for ${route}`);
-        assert.ok(meta?.ogImage?.startsWith('https://adibx.me'), `ogImage invalid for ${route}`);
+        assert.ok(meta?.canonicalUrl?.startsWith('https://adii.be'), `canonicalUrl invalid for ${route}`);
+        assert.ok(meta?.ogImage?.startsWith('https://adii.be'), `ogImage invalid for ${route}`);
         assert.ok(meta?.ogType === 'website' || meta?.ogType === 'article', `ogType invalid for ${route}`);
         assert.ok(meta?.robots, `robots missing for ${route}`);
       }
@@ -422,16 +422,16 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
   // F8: Personal Knowledge Graph (#person) (M2 | R2, §23, §41)
   // ==========================================================================
   describe('F8: Personal Knowledge Graph (#person)', () => {
-    it('E2E-T1-F08-01: Homepage @graph anchors Person entity at https://adibx.me/#person', async () => {
+    it('E2E-T1-F08-01: Homepage @graph anchors Person entity at https://adii.be/#person', async () => {
       await browser.navigate(`${baseUrl}/`);
       const raw = await browser.getJsonLdScripts();
       assert.ok(raw.some((r) => Array.isArray(r['@graph'])), 'Homepage JSON-LD must use unified @graph');
       const nodes = flattenGraphNodes(raw);
       const person = nodes.find((n) => hasType(n, 'Person'));
       assert.ok(person, 'Person node must exist in @graph');
-      assert.strictEqual(person['@id'], 'https://adibx.me/#person');
+      assert.strictEqual(person['@id'], 'https://adii.be/#person');
       assert.strictEqual(person.name, 'Md Rakibujjaman Adib');
-      assert.strictEqual(person.email, 'contact@adibx.me');
+      assert.strictEqual(person.email, 'contact@adii.be');
     });
 
     it('E2E-T1-F08-02: WebSite entity (#website) links SearchAction and publisher/author #person', async () => {
@@ -439,8 +439,8 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       const nodes = flattenGraphNodes(await browser.getJsonLdScripts());
       const website = nodes.find((n) => hasType(n, 'WebSite'));
       assert.ok(website, 'WebSite node must exist');
-      assert.strictEqual(website['@id'], 'https://adibx.me/#website');
-      assert.strictEqual(website.url, 'https://adibx.me');
+      assert.strictEqual(website['@id'], 'https://adii.be/#website');
+      assert.strictEqual(website.url, 'https://adii.be');
       assert.strictEqual(website.potentialAction?.['@type'], 'SearchAction');
     });
 
@@ -450,7 +450,7 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       const webPage = nodes.find((n) => hasType(n, 'WebPage') || hasType(n, 'AboutPage') || hasType(n, 'ProfilePage'));
       assert.ok(webPage, 'Expected WebPage node in @graph on /about');
       const serialized = JSON.stringify(webPage);
-      assert.ok(serialized.includes('https://adibx.me/#person') || serialized.includes('https://adibx.me/#website'), 'WebPage must reference #person or #website');
+      assert.ok(serialized.includes('https://adii.be/#person') || serialized.includes('https://adii.be/#website'), 'WebPage must reference #person or #website');
     });
 
     it('E2E-T1-F08-04: Person includes verified sameAs links and alumniOf institutions', async () => {
@@ -491,12 +491,12 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       assert.strictEqual(matched.length, allServices.length, `Expected all ${allServices.length} services in JSON-LD, found ${matched.length}`);
     });
 
-    it('E2E-T1-F09-03: /services schema links provider to https://adibx.me/#person', async () => {
+    it('E2E-T1-F09-03: /services schema links provider to https://adii.be/#person', async () => {
       await browser.navigate(`${baseUrl}/services`);
       const nodes = flattenGraphNodes(await browser.getJsonLdScripts());
       const serviceNode = nodes.find((n) => hasType(n, 'Service') || hasType(n, 'OfferCatalog') || n.hasOfferCatalog);
       assert.ok(serviceNode, 'Service/OfferCatalog node must exist');
-      assert.ok(JSON.stringify(serviceNode).includes('https://adibx.me/#person'), 'Service provider must reference #person');
+      assert.ok(JSON.stringify(serviceNode).includes('https://adii.be/#person'), 'Service provider must reference #person');
     });
 
     it('E2E-T1-F09-04: Static dist/services/index.html contains Service/OfferCatalog JSON-LD', () => {
@@ -544,7 +544,7 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       const nodes = flattenGraphNodes(await browser.getJsonLdScripts());
       const cw = nodes.find((n) => hasType(n, 'CreativeWork'));
       assert.ok(cw, 'CreativeWork node must exist');
-      assert.ok(JSON.stringify(cw).includes('https://adibx.me/#person'), 'CreativeWork must reference #person');
+      assert.ok(JSON.stringify(cw).includes('https://adii.be/#person'), 'CreativeWork must reference #person');
     });
 
     it('E2E-T1-F10-03: /blogs/:slug emits BlogPosting schema with headline, ISO datePublished, author, publisher', async () => {
@@ -559,14 +559,14 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       assert.strictEqual(bp.publisher?.name, 'Md Rakibujjaman Adib');
     });
 
-    it('E2E-T1-F10-04: /blogs/:slug BlogPosting.image resolves to absolute https://adibx.me URL', async () => {
+    it('E2E-T1-F10-04: /blogs/:slug BlogPosting.image resolves to absolute https://adii.be URL', async () => {
       const slug = getBlogSlugs()[0];
       await browser.navigate(`${baseUrl}/blogs/${slug}`);
       const nodes = flattenGraphNodes(await browser.getJsonLdScripts());
       const bp = nodes.find((n) => hasType(n, 'BlogPosting'));
       assert.ok(bp, 'BlogPosting node must exist');
       const img = Array.isArray(bp.image) ? bp.image[0] : (bp.image?.url || bp.image);
-      assert.ok(typeof img === 'string' && img.startsWith('https://adibx.me/'), `Expected absolute image URL, got ${img}`);
+      assert.ok(typeof img === 'string' && img.startsWith('https://adii.be/'), `Expected absolute image URL, got ${img}`);
     });
 
     it('E2E-T1-F10-05: Prerendered static HTML for projects and blogs includes CreativeWork and BlogPosting', () => {
@@ -668,7 +668,7 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       assert.strictEqual(await browser.getMetaContent('twitter:card'), 'summary_large_image');
       assert.strictEqual(await browser.getMetaContent('twitter:creator'), '@MdRakibujjamanAdib');
       const twImage = await browser.getMetaContent('twitter:image');
-      assert.ok(twImage?.startsWith('https://adibx.me/'), `twitter:image must be absolute URL, got ${twImage}`);
+      assert.ok(twImage?.startsWith('https://adii.be/'), `twitter:image must be absolute URL, got ${twImage}`);
     });
 
     it('E2E-T1-F12-05: Static dist server serves /images/og-preview.jpg with HTTP 200', async () => {
@@ -704,11 +704,11 @@ describe('Tier 1: Feature Coverage (130 Happy-Path Tests across F1–F26)', () =
       }
     });
 
-    it('E2E-T1-F13-03: Every public route in dist/ has matching canonical URL on https://adibx.me', () => {
+    it('E2E-T1-F13-03: Every public route in dist/ has matching canonical URL on https://adii.be', () => {
       for (const route of getAllPublicRoutes()) {
         const html = fs.readFileSync(getDistHtmlPath(route), 'utf-8');
         const canonical = extractCanonicalHref(html);
-        const expected = route === '/' ? 'https://adibx.me' : `https://adibx.me${route}`;
+        const expected = route === '/' ? 'https://adii.be' : `https://adii.be${route}`;
         assert.strictEqual(canonical, expected, `Canonical mismatch for ${route}: got "${canonical}"`);
       }
     });

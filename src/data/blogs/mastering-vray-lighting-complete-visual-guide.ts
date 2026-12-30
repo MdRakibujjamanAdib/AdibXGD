@@ -27,7 +27,7 @@ const blog: Blog = {
     role: "3D CGI Artist & Technical Director",
     avatar: "/MdRakibujamanAdib.jpg",
     bio: "Technical Artist and 3D Visualizer specializing in Chaos V-Ray light transport algorithms, Maya production pipelines, and architectural CGI.",
-    url: "https://adibx.me/about"
+    url: "https://adii.be/about"
   },
   coverImage: "/images/projects/vray-lighting-guide/vray-hdri-environment-dome-contact.webp",
   coverImageAlt: "Chaos V-Ray Complete Visual Lighting Guide - Comparative study across Sun, HDRI, IES, Mesh, and Rectangular lights",
@@ -57,7 +57,7 @@ const blog: Blog = {
       },
       {
         property: "og:image",
-        content: "https://adibx.me/images/projects/vray-lighting-guide/vray-hdri-environment-dome-contact.webp"
+        content: "https://adii.be/images/projects/vray-lighting-guide/vray-hdri-environment-dome-contact.webp"
       }
     ]
   },

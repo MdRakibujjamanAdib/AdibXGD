@@ -94,7 +94,7 @@ describe('Tier 3: Cross-Feature Interactions (26 Pairwise Suites: TC-T3-01 to TC
       const res = await httpRequest(`${distUrl}${route}`);
       assert.strictEqual(res.statusCode, 200);
       const canonical = extractCanonicalHref(res.body);
-      assert.strictEqual(canonical, `https://adibx.me${route}`, `Clean URL ${route} canonical mismatch`);
+      assert.strictEqual(canonical, `https://adii.be${route}`, `Clean URL ${route} canonical mismatch`);
     }
   });
 
@@ -105,8 +105,8 @@ describe('Tier 3: Cross-Feature Interactions (26 Pairwise Suites: TC-T3-01 to TC
     const publicRoutes = getAllPublicRoutes();
 
     for (const route of publicRoutes) {
-      const url = route === '/' ? 'https://adibx.me' : `https://adibx.me${route}`;
-      assert.ok(sitemapLocs.has(url) || (route === '/' && sitemapLocs.has('https://adibx.me/')), `Sitemap missing ${url}`);
+      const url = route === '/' ? 'https://adii.be' : `https://adii.be${route}`;
+      assert.ok(sitemapLocs.has(url) || (route === '/' && sitemapLocs.has('https://adii.be/')), `Sitemap missing ${url}`);
       assert.ok(fs.existsSync(getDistHtmlPath(route)), `Prerendered HTML missing for sitemap route ${route}`);
     }
   });
@@ -120,7 +120,7 @@ describe('Tier 3: Cross-Feature Interactions (26 Pairwise Suites: TC-T3-01 to TC
     await browser.navigate(`${distUrl}${blogRoute}`);
     assert.strictEqual(await browser.getAttribute('link[rel="canonical"]', 'href'), builtMeta.canonicalUrl);
     const domJsonLd = await browser.getJsonLdScripts();
-    assert.ok(JSON.stringify(domJsonLd).includes(JSON.stringify(builtGraph['@graph']?.[0]?.['@id'] || 'https://adibx.me/#person')));
+    assert.ok(JSON.stringify(domJsonLd).includes(JSON.stringify(builtGraph['@graph']?.[0]?.['@id'] || 'https://adii.be/#person')));
   });
 
   it('TC-T3-08: Person Knowledge Graph (F8) ↔ WebSite & WebPage Linkage across Routes', async () => {
@@ -130,8 +130,8 @@ describe('Tier 3: Cross-Feature Interactions (26 Pairwise Suites: TC-T3-01 to TC
       const person = nodes.find((n) => hasType(n, 'Person'));
       const website = nodes.find((n) => hasType(n, 'WebSite'));
       const webPage = nodes.find((n) => hasType(n, 'WebPage') || hasType(n, 'AboutPage') || hasType(n, 'ContactPage'));
-      assert.strictEqual(person?.['@id'], 'https://adibx.me/#person');
-      assert.strictEqual(website?.['@id'], 'https://adibx.me/#website');
+      assert.strictEqual(person?.['@id'], 'https://adii.be/#person');
+      assert.strictEqual(website?.['@id'], 'https://adii.be/#website');
       assert.ok(webPage, `Expected WebPage node on ${route}`);
     }
   });
@@ -150,14 +150,14 @@ describe('Tier 3: Cross-Feature Interactions (26 Pairwise Suites: TC-T3-01 to TC
   it('TC-T3-10: Projects/Blogs Dynamic Data (F10) ↔ CreativeWork / BlogPosting & Canonical Tags', async () => {
     const projectId = getProjectIds()[0];
     await browser.navigate(`${baseUrl}/projects/${projectId}`);
-    assert.strictEqual(await browser.getCanonicalHref(), `https://adibx.me/projects/${projectId}`);
+    assert.strictEqual(await browser.getCanonicalHref(), `https://adii.be/projects/${projectId}`);
     const pNodes = flattenGraphNodes(await browser.getJsonLdScripts());
     assert.ok(pNodes.some((n) => hasType(n, 'CreativeWork')), 'Project must emit CreativeWork');
     assert.strictEqual(pNodes.some((n) => hasType(n, 'BlogPosting')), false, 'Project must not emit BlogPosting');
 
     const blogSlug = getBlogSlugs()[0];
     await browser.navigate(`${baseUrl}/blogs/${blogSlug}`);
-    assert.strictEqual(await browser.getCanonicalHref(), `https://adibx.me/blogs/${blogSlug}`);
+    assert.strictEqual(await browser.getCanonicalHref(), `https://adii.be/blogs/${blogSlug}`);
     const bNodes = flattenGraphNodes(await browser.getJsonLdScripts());
     assert.ok(bNodes.some((n) => hasType(n, 'BlogPosting')), 'Blog must emit BlogPosting');
   });

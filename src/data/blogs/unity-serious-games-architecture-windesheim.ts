@@ -16,7 +16,7 @@ const blog: Blog = {
     role: "Erasmus+ Game Developer",
     avatar: "/MdRakibujamanAdib.jpg",
     bio: "Erasmus+ Scholar at Windesheim UAS (Zwolle, Netherlands) and Game Developer at 038GAMES, engineering serious games and simulation systems.",
-    url: "https://adibx.me/about"
+    url: "https://adii.be/about"
   },
   coverImage: "/images/projects/atmospheric-3d-game-environment-3ds-max-vray.webp",
   coverImageAlt: "3D Game Environment Architecture and Simulation World",
@@ -184,7 +184,7 @@ public class SimulationStateMachine
     meta: [
       { name: "description", content: "Architecting serious games in Unity at Windesheim UAS: ScriptableObject event channels, clean state machines, and heuristic telemetry." },
       { property: "og:title", content: "Architecting Serious Games in Unity: Clean Systems, Heuristic Feedback, and Applied C#" },
-      { property: "og:image", content: "https://adibx.me/images/projects/atmospheric-3d-game-environment-3ds-max-vray.webp" }
+      { property: "og:image", content: "https://adii.be/images/projects/atmospheric-3d-game-environment-3ds-max-vray.webp" }
     ]
   }
 };

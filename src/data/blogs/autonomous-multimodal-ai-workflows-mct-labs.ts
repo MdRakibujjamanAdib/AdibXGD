@@ -16,7 +16,7 @@ const blog: Blog = {
     role: "Founder & AI Systems Architect",
     avatar: "/MdRakibujamanAdib.jpg",
     bio: "Founder & Lead Developer of MCT Labs, building autonomous AI generation and runtime execution systems. Champion at DIU AI Expo.",
-    url: "https://adibx.me/about"
+    url: "https://adii.be/about"
   },
   coverImage: "/images/blog/autonomous-multimodal-ai-workflows-mct-labs-cover.webp",
   coverImageAlt: "Abstract branching neural-network illustration",
@@ -161,7 +161,7 @@ export class SandboxedRuntimeBridge {
     meta: [
       { name: "description", content: "Inside MCT Labs: Combining LLM orchestration, Stable Diffusion pipelines, and secure in-browser sandboxing for autonomous prompt-to-code workflows." },
       { property: "og:title", content: "Building Autonomous Multimodal AI Workflows: From Natural Language to Real-Time Code Execution" },
-      { property: "og:image", content: "https://adibx.me/images/projects/mctlabs.png" }
+      { property: "og:image", content: "https://adii.be/images/projects/mctlabs.png" }
     ]
   }
 };

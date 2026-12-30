@@ -29,7 +29,7 @@ const blog: Blog = {
   "coverImageSmall": "/images/travel/md-rakibujjaman-adib-switzerland-edited.webp",
   "coverImageAlt": "Md Rakibujjaman Adib in Switzerland during his time in Europe",
   "imageSource": "/images/travel/md-rakibujjaman-adib-switzerland-edited.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
   "imageLicense": "Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.",
   "tableOfContents": [
     {

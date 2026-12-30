@@ -325,7 +325,7 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
       assert.ok(fs.existsSync(path.join(ROOT_DIR, 'src/utils/schemaBuilder.ts')), 'schemaBuilder.ts must exist');
       const { getRouteMetadata } = await loadSchemaBuilder();
       const meta = getRouteMetadata('/services/?filter=AI#top');
-      assert.strictEqual(meta.canonicalUrl, 'https://adibx.me/services');
+      assert.strictEqual(meta.canonicalUrl, 'https://adii.be/services');
     });
 
     it('E2E-T2-F07-02: Unknown routes passed to getRouteMetadata return noindex without throwing', async () => {
@@ -398,18 +398,18 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
       await browser.navigate(`${baseUrl}/about`);
       const nodes = flattenGraphNodes(await browser.getJsonLdScripts());
       for (const n of nodes) {
-        if (typeof n.url === 'string' && n.url.length > 'https://adibx.me/'.length) {
+        if (typeof n.url === 'string' && n.url.length > 'https://adii.be/'.length) {
           assert.ok(!n.url.endsWith('/'), `Schema URL should omit trailing slash: ${n.url}`);
         }
       }
     });
 
-    it('E2E-T2-F08-03: Person.image is an absolute https://adibx.me URL with no whitespace', async () => {
+    it('E2E-T2-F08-03: Person.image is an absolute https://adii.be URL with no whitespace', async () => {
       await browser.navigate(`${baseUrl}/`);
       const nodes = flattenGraphNodes(await browser.getJsonLdScripts());
       const person = nodes.find((n) => hasType(n, 'Person'));
       const imgUrl = typeof person?.image === 'string' ? person.image : person?.image?.url;
-      assert.ok(typeof imgUrl === 'string' && imgUrl.startsWith('https://adibx.me/'), `Invalid Person.image: ${imgUrl}`);
+      assert.ok(typeof imgUrl === 'string' && imgUrl.startsWith('https://adii.be/'), `Invalid Person.image: ${imgUrl}`);
       assert.ok(!imgUrl.includes(' '), 'Person.image must not contain unencoded spaces');
     });
 
@@ -418,7 +418,7 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
         await browser.navigate(`${baseUrl}${route}`);
         const nodes = flattenGraphNodes(await browser.getJsonLdScripts());
         const person = nodes.find((n) => hasType(n, 'Person'));
-        assert.strictEqual(person?.['@id'], 'https://adibx.me/#person', `Missing or mismatched #person @id on ${route}`);
+        assert.strictEqual(person?.['@id'], 'https://adii.be/#person', `Missing or mismatched #person @id on ${route}`);
       }
     });
 
@@ -539,15 +539,15 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
   // F11: BreadcrumbList Structured Data Boundary Cases
   // ==========================================================================
   describe('F11: BreadcrumbList Structured Data Boundary Cases', () => {
-    it('E2E-T2-F11-01: BreadcrumbList item URLs are absolute https://adibx.me URLs without trailing slashes', async () => {
+    it('E2E-T2-F11-01: BreadcrumbList item URLs are absolute https://adii.be URLs without trailing slashes', async () => {
       await browser.navigate(`${baseUrl}/projects/${getProjectIds()[0]}`);
       const nodes = flattenGraphNodes(await browser.getJsonLdScripts());
       const bc = nodes.find((n) => hasType(n, 'BreadcrumbList'));
       assert.ok(bc?.itemListElement?.length >= 3);
       for (const item of bc.itemListElement) {
         const url = typeof item.item === 'string' ? item.item : item.item?.['@id'];
-        assert.ok(url?.startsWith('https://adibx.me'), `Invalid breadcrumb URL: ${url}`);
-        if (url.length > 'https://adibx.me/'.length) {
+        assert.ok(url?.startsWith('https://adii.be'), `Invalid breadcrumb URL: ${url}`);
+        if (url.length > 'https://adii.be/'.length) {
           assert.ok(!url.endsWith('/'), `Trailing slash in breadcrumb URL: ${url}`);
         }
       }
@@ -600,8 +600,8 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
         await browser.navigate(`${baseUrl}${route}`);
         const ogImg = await browser.getMetaContent('og:image');
         const twImg = await browser.getMetaContent('twitter:image');
-        assert.ok(ogImg?.startsWith('https://adibx.me/') && !ogImg.includes(' '), `Invalid og:image on ${route}: ${ogImg}`);
-        assert.ok(twImg?.startsWith('https://adibx.me/') && !twImg.includes(' '), `Invalid twitter:image on ${route}: ${twImg}`);
+        assert.ok(ogImg?.startsWith('https://adii.be/') && !ogImg.includes(' '), `Invalid og:image on ${route}: ${ogImg}`);
+        assert.ok(twImg?.startsWith('https://adii.be/') && !twImg.includes(' '), `Invalid twitter:image on ${route}: ${twImg}`);
       }
     });
 
@@ -625,14 +625,14 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
       assert.ok(fs.existsSync(ogImgPath), 'dist/images/og-preview.jpg must exist');
       const blogHtml = fs.readFileSync(getDistHtmlPath(`/blogs/${getBlogSlugs()[0]}`), 'utf-8');
       const ogImg = extractMetaContent(blogHtml, 'og:image') || '';
-      const rel = ogImg.replace('https://adibx.me/', '').split('?')[0];
+      const rel = ogImg.replace('https://adii.be/', '').split('?')[0];
       assert.ok(fs.existsSync(path.join(DIST_DIR, decodeURIComponent(rel))), `Blog og:image missing in dist/: ${rel}`);
     });
 
     it('E2E-T2-F12-05: og:url strips query parameters and hash fragments', async () => {
       await browser.navigate(`${baseUrl}/blogs?category=AI#featured`);
       const ogUrl = await browser.getMetaContent('og:url');
-      assert.strictEqual(ogUrl, 'https://adibx.me/blogs');
+      assert.strictEqual(ogUrl, 'https://adii.be/blogs');
     });
   });
 
@@ -662,13 +662,13 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
     it('E2E-T2-F13-03: Canonical link strips arbitrary query params (?utm_medium=social&q=test)', async () => {
       await browser.navigate(`${baseUrl}/projects?q=3D&utm_medium=social`);
       const canonical = await browser.getCanonicalHref();
-      assert.strictEqual(canonical, 'https://adibx.me/projects');
+      assert.strictEqual(canonical, 'https://adii.be/projects');
     });
 
     it('E2E-T2-F13-04: Canonical link omits trailing slashes on subpages', async () => {
       await browser.navigate(`${baseUrl}/about/`);
       const canonical = await browser.getCanonicalHref();
-      assert.strictEqual(canonical, 'https://adibx.me/about');
+      assert.strictEqual(canonical, 'https://adii.be/about');
     });
 
     it('E2E-T2-F13-05: All public routes set index, follow while 404 sets noindex', () => {
@@ -1348,11 +1348,11 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
       assert.strictEqual(validateSitemapString('').isValid, false);
       assert.strictEqual(validateSitemapString('<urlset></urlset>').isValid, false);
       assert.strictEqual(
-        validateSitemapString('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://adibx.me</loc><lastmod>2025-02-30</lastmod></url></urlset>').isValid,
+        validateSitemapString('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://adii.be</loc><lastmod>2025-02-30</lastmod></url></urlset>').isValid,
         false
       );
       assert.strictEqual(
-        validateSitemapString('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://adibx.me</loc><priority>1.5</priority></url></urlset>').isValid,
+        validateSitemapString('<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://adii.be</loc><priority>1.5</priority></url></urlset>').isValid,
         false
       );
     });
@@ -1474,11 +1474,11 @@ describe('Tier 2: Boundary & Corner Cases (130 Edge Tests across F1–F26)', () 
       }
     });
 
-    it('E2E-T2-F26-04: Final deliverable report references canonical domain https://adibx.me', () => {
+    it('E2E-T2-F26-04: Final deliverable report references canonical domain https://adii.be', () => {
       const reports = findAuditReportFiles();
       assert.ok(reports.length > 0, 'Final audit report must exist');
       const content = fs.readFileSync(reports[0], 'utf-8');
-      assert.ok(content.includes('https://adibx.me'), 'Final report must reference https://adibx.me');
+      assert.ok(content.includes('https://adii.be'), 'Final report must reference https://adii.be');
     });
 
     it('E2E-T2-F26-05: Repository docs/ contains no temporary debug dumps or leaked credential files', () => {

@@ -16,7 +16,7 @@ const blog: Blog = {
     role: "3D CGI Artist & Lighting Specialist",
     avatar: "/MdRakibujamanAdib.jpg",
     bio: "Technical Artist specializing in physical light shaping, textured area lights, and architectural visualization with Chaos V-Ray.",
-    url: "https://adibx.me/about"
+    url: "https://adii.be/about"
   },
   coverImage: "/images/projects/vray-light-projection.webp",
   coverImageAlt: "V-Ray textured light projection casting high-contrast graphic patterns on a wall",
@@ -147,7 +147,7 @@ const blog: Blog = {
     meta: [
       { name: "description", content: "Mastering Gobo projections, textured Rect Lights, and optical shadow cookies in Chaos V-Ray and Autodesk Maya." },
       { property: "og:title", content: "Mastering Gobo Projections, Textured Rect Lights & Shadow Cookies in Chaos V-Ray" },
-      { property: "og:image", content: "https://adibx.me/images/projects/vray-light-projection.webp" }
+      { property: "og:image", content: "https://adii.be/images/projects/vray-light-projection.webp" }
     ]
   }
 };

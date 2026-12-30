@@ -45,4 +45,4 @@ User-agent: CCBot
 Disallow: /
 
 # Sitemap Reference
-Sitemap: https://adibx.me/sitemap.xml
+Sitemap: https://adii.be/sitemap.xml

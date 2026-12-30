@@ -23,7 +23,7 @@ const project: Project = {
     "/images/projects/your-image-1.jpg",
     "/images/projects/your-image-2.jpg"
   ],
-  demoUrl: "https://adibx.me/projects",
+  demoUrl: "https://adii.be/projects",
   repoUrl: "https://github.com/your-username/your-repo",
   tags: [
     "Tag 1",

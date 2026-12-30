@@ -153,7 +153,7 @@ export default function Privacy() {
     <>
       <SEO
         title="Privacy Policy"
-        description="Privacy Policy for adibx.me — how Md Rakibujjaman Adib collects, uses, and protects your information, cookies, third-party services, and commercial confidentiality."
+        description="Privacy Policy for adii.be — how Md Rakibujjaman Adib collects, uses, and protects your information, cookies, third-party services, and commercial confidentiality."
       />
 
       <PortfolioLayout
@@ -174,7 +174,7 @@ export default function Privacy() {
             <strong className="text-[var(--vb-text)] font-semibold">Last Updated:</strong> {lastUpdated}
           </p>
           <p className="text-base sm:text-lg text-[var(--vb-text-muted)] leading-relaxed font-sans max-w-3xl">
-            This Privacy Policy explains how <strong className="text-[var(--vb-text)]">Md Rakibujjaman Adib</strong> collects, uses, and safeguards information when you visit <strong className="text-[var(--vb-text)]">adibx.me</strong> or communicate regarding commercial projects.
+            This Privacy Policy explains how <strong className="text-[var(--vb-text)]">Md Rakibujjaman Adib</strong> collects, uses, and safeguards information when you visit <strong className="text-[var(--vb-text)]">adii.be</strong> or communicate regarding commercial projects.
           </p>
         </section>
 
@@ -238,7 +238,7 @@ export default function Privacy() {
           <div className="vb-prose max-w-none">
             <h2 id="overview">1. Overview</h2>
             <p>
-              <strong>adibx.me</strong> is a static portfolio website operated by Md Rakibujjaman Adib. We do not operate a backend database, user account system, or advertising network. We collect only the minimum information necessary to respond to inquiries and understand aggregate site usage.
+              <strong>adii.be</strong> is a static portfolio website operated by Md Rakibujjaman Adib. We do not operate a backend database, user account system, or advertising network. We collect only the minimum information necessary to respond to inquiries and understand aggregate site usage.
             </p>
             <p>
               For commercial contract terms, intellectual property, and milestone payment policies, please see our{' '}
@@ -345,7 +345,7 @@ export default function Privacy() {
                 </a>
               </li>
               <li>
-                <strong>Website:</strong> <Link to="/">adibx.me</Link>
+                <strong>Website:</strong> <Link to="/">adii.be</Link>
               </li>
             </ul>
           </div>

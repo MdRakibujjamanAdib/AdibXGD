@@ -29,7 +29,7 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/international-game-development-teamwork-800.webp",
   "coverImageAlt": "Atmospheric game environment artwork by Adib, not a screenshot of ABI VR Simulation",
   "imageSource": "/images/projects/atmospheric-3d-game-environment-3ds-max-vray.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
   "imageLicense": "Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.",
   "tableOfContents": [
     {

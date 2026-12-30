@@ -29,8 +29,8 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/ai-automation-for-small-businesses-cover-800.webp",
   "coverImageAlt": "Green D IoT energy dashboard displayed on a tablet mockup",
   "imageSource": "/images/projects/green-d-carbon-tracker-home.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
-  "imageLicense": "Existing author-supplied portfolio asset, reused on ADIBX.ME.",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
+  "imageLicense": "Existing author-supplied portfolio asset, reused on ADII.BE.",
   "tableOfContents": [
     {
       "id": "begin-with-repetitive-work-not-an-ai-subscription",

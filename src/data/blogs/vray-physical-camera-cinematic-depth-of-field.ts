@@ -16,7 +16,7 @@ const blog: Blog = {
     role: "3D CGI Artist & Cinematographer",
     avatar: "/MdRakibujamanAdib.jpg",
     bio: "Technical Artist and 3D Visualizer specializing in V-Ray Physical Camera calibration, optical lens aberrations, and cinematic storytelling.",
-    url: "https://adibx.me/about"
+    url: "https://adii.be/about"
   },
   coverImage: "/images/projects/vray-dof-final.webp",
   coverImageAlt: "Chaos V-Ray cinematic depth of field render with realistic lens blur and optical bokeh",
@@ -150,7 +150,7 @@ const blog: Blog = {
     meta: [
       { name: "description", content: "Mastering physical camera optics and cinematic bokeh in Chaos V-Ray: Thin lens physics, Circle of Confusion, and aperture blade geometry." },
       { property: "og:title", content: "Physical Camera Optics & Cinematic Bokeh in Chaos V-Ray" },
-      { property: "og:image", content: "https://adibx.me/images/projects/vray-dof-final.webp" }
+      { property: "og:image", content: "https://adii.be/images/projects/vray-dof-final.webp" }
     ]
   }
 };

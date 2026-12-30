@@ -28,7 +28,7 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/why-small-businesses-need-a-website-800.webp",
   "coverImageAlt": "Gadget N Gadget storefront displayed in a tablet mockup",
   "imageSource": "/images/projects/gadget-n-gadget-tablet-storefront-view.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
   "imageLicense": "Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.",
   "tableOfContents": [
     {

@@ -4,13 +4,13 @@ Updated six covers as requested. Layout and article content are unchanged. All r
 
 ## ai-automation-for-small-businesses
 - Source: /images/projects/green-d-carbon-tracker-home.webp
-- Credit: Md Rakibujjaman Adib / ADIBX.ME portfolio
+- Credit: Md Rakibujjaman Adib / ADII.BE portfolio
 - Alt: Green D IoT energy dashboard displayed on a tablet mockup
 - License: Existing author-supplied portfolio asset
 
 ## hire-freelance-web-developer-bangladesh
 - Source: /images/projects/gadget-n-gadget-tablet-storefront-view.webp
-- Credit: Md Rakibujjaman Adib / ADIBX.ME portfolio
+- Credit: Md Rakibujjaman Adib / ADII.BE portfolio
 - Alt: Gadget N Gadget storefront displayed on a tablet mockup
 - License: Existing author-supplied portfolio asset
 

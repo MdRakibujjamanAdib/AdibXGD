@@ -28,8 +28,8 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/hire-freelance-web-developer-bangladesh-cover-800.webp",
   "coverImageAlt": "Gadget N Gadget storefront displayed on a tablet mockup",
   "imageSource": "/images/projects/gadget-n-gadget-tablet-storefront-view.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
-  "imageLicense": "Existing author-supplied portfolio asset, reused on ADIBX.ME.",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
+  "imageLicense": "Existing author-supplied portfolio asset, reused on ADII.BE.",
   "tableOfContents": [
     {
       "id": "define-the-outcome-before-searching",

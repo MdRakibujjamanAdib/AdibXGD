@@ -29,7 +29,7 @@ const blog: Blog = {
   "coverImageSmall": "/images/blog/what-is-a-creative-technologist-800.webp",
   "coverImageAlt": "Cinematic chess scene rendered by Adib",
   "imageSource": "/images/projects/chess-wide-render.webp",
-  "imageCredit": "Md Rakibujjaman Adib / ADIBX.ME portfolio",
+  "imageCredit": "Md Rakibujjaman Adib / ADII.BE portfolio",
   "imageLicense": "Existing author-supplied portfolio asset, reused for this site. No third-party redistribution license asserted.",
   "tableOfContents": [
     {

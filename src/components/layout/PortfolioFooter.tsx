@@ -211,7 +211,7 @@ export default function PortfolioFooter({
             <div className="vb-btn-glow" aria-hidden="true" />
             <div className="vb-btn-stroke" aria-hidden="true" />
             <div className="vb-btn-fill" aria-hidden="true" />
-            <span className="vb-btn-text">Email Me</span>
+            <span className="vb-btn-text">Let’s Build</span>
             <Mail size={15} className="vb-btn-icon" />
           </a>
         </div>
